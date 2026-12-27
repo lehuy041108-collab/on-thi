@@ -871,7 +871,7 @@ dialog::backdrop {
   <div class="header-inner">
     <div class="header-top">
       <h1 class="app-title">Không gian ôn thi</h1>
-      <span id="sync-status" class="sync-pill">Đang kết nối...</span>
+      <button type="button" id="sync-status" class="sync-pill" style="min-height:44px;cursor:pointer" title="Đồng bộ các máy">Đang kết nối...</button>
     </div>
     <nav class="tabs" role="tablist" aria-label="Điều hướng chính">
       <button type="button" class="tab-btn" role="tab" id="tab-today" aria-selected="true" aria-controls="panel-today">
@@ -902,6 +902,12 @@ dialog::backdrop {
 <main class="container">
   <!-- TAB 1: HÔM NAY -->
   <section id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+    <div id="sync-card" class="card hidden">
+      <h2 class="card-title">Dùng chung điện thoại và máy tính</h2>
+      <p class="muted" style="margin:6px 0 10px">Nối một lần, tick và ghi chú ở máy nào thì máy kia cũng thấy.</p>
+      <button type="button" id="sync-open" class="btn-primary" style="width:100%">Nối các máy</button>
+    </div>
+
     <div class="card">
       <div class="date-bar">
         <button type="button" id="btn-prev-day" class="date-nav-btn" aria-label="Ngày trước">&lsaquo;</button>
@@ -1032,6 +1038,28 @@ dialog::backdrop {
   <div id="viewer-pages"><div id="viewer-pages-inner"></div></div>
 </dialog>
 
+<dialog id="sync-dialog" aria-labelledby="sync-title">
+  <h1 id="sync-title" class="dialog-title">Dùng chung các máy</h1>
+  <div id="sync-off">
+    <p class="dialog-body"><b>1.</b> Bấm nút dưới, đăng nhập GitHub, kéo xuống cuối trang bấm <b>Generate token</b>, rồi copy mã bắt đầu bằng <b>ghp_</b>.</p>
+    <a class="doc-row" style="justify-content:center;font-weight:600;color:var(--accent);text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=on-thi">Tạo mã trên GitHub</a>
+    <p class="dialog-body" style="margin-top:12px"><b>2.</b> Dán mã vào đây. Mã chỉ lưu trên máy này, đừng gửi cho ai.</p>
+    <form id="sync-form">
+      <input type="password" id="sync-token" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán mã ghp_..." aria-label="Mã kết nối" style="width:100%;min-height:44px;font-size:16px;padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)">
+      <button type="submit" id="sync-connect" class="btn-primary" style="width:100%;margin-top:8px">Nối máy này</button>
+    </form>
+  </div>
+  <div id="sync-on" class="hidden">
+    <p class="dialog-body">Tình trạng: <b id="sync-state"></b></p>
+    <button type="button" id="sync-show-qr" class="btn-primary" style="width:100%">Hiện mã QR để nối máy khác</button>
+    <div id="sync-qr"></div>
+    <p class="dialog-body" style="margin-top:10px">Mở camera điện thoại quét mã QR là nối xong. Ai có mã này cũng xem và sửa được dữ liệu, đừng chụp gửi đi.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="sync-now">Đồng bộ ngay</button><button type="button" id="sync-stop">Ngắt máy này</button></div>
+  </div>
+  <p id="sync-msg" class="dialog-body" role="status" style="margin-top:10px"></p>
+  <div class="dialog-actions"><button type="button" id="sync-close">Đóng</button></div>
+</dialog>
+
 <dialog id="confirm-dialog" closedby="any" aria-labelledby="confirm-title">
   <h1 id="confirm-title" class="dialog-title">Xác nhận xoá</h1>
   <p id="confirm-body" class="dialog-body"></p>
@@ -1042,7 +1070,8 @@ dialog::backdrop {
 </dialog>
 
 <script src="pdf.min.js" defer></script>
-<script src="local.js"></script>
+<script src="qrcode.js?v=2"></script>
+<script src="local.js?v=2"></script>
 <script>
 (() => {
   'use strict';
@@ -2707,7 +2736,7 @@ dialog::backdrop {
       dom.syncStatus.textContent = `Đang tải (${state.loaded.size}/${COLLECTIONS.length})...`;
       return;
     }
-    dom.syncStatus.textContent = state.fromCache ? 'Đang dùng bản lưu tạm' : 'Lưu trên máy này';
+    dom.syncStatus.textContent = state.fromCache ? 'Đang dùng bản lưu tạm' : window.onThiSync.label();
   }
 
   function subscribeCollection(name, targetMap) {
