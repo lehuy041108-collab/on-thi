@@ -1,0 +1,490 @@
+{
+ "days": {
+  "2026-12-27": {
+   "label": "Đi làm cả ngày, tối học",
+   "tasks": [
+    {
+     "id": "ngay-mach",
+     "subject": "mach",
+     "title": "Phiếu làm lúc đi làm",
+     "items": [
+      "Phiếu Mạch (8 câu)"
+     ]
+    },
+    {
+     "id": "ngay-dstt",
+     "subject": "dstt",
+     "title": "Phiếu làm lúc đi làm",
+     "items": [
+      "Phiếu ĐSTT (8 câu)"
+     ]
+    },
+    {
+     "id": "ngay-hoa",
+     "subject": "hoa",
+     "title": "Phiếu làm lúc đi làm",
+     "items": [
+      "Phiếu Hoá (10 câu)"
+     ]
+    },
+    {
+     "id": "toi1-hoa",
+     "subject": "hoa",
+     "title": "Tối, làm trước",
+     "items": [
+      "Câu 3",
+      "8 câu trắc nghiệm"
+     ]
+    },
+    {
+     "id": "toi2-mach",
+     "subject": "mach",
+     "title": "Tối: C2",
+     "items": [
+      "2.16",
+      "2.24",
+      "2.29",
+      "2.30",
+      "2.31"
+     ]
+    },
+    {
+     "id": "toi3-dstt",
+     "subject": "dstt",
+     "title": "Tối",
+     "items": [
+      "Câu 1",
+      "Câu 2",
+      "Câu 7"
+     ]
+    }
+   ]
+  },
+  "2026-12-28": {
+   "label": "Mạch C2, hệ phương trình, Hoá từ gốc 1",
+   "tasks": [
+    {
+     "id": "sang-mach",
+     "subject": "mach",
+     "title": "Sáng: C2",
+     "items": [
+      "2.37",
+      "2.39",
+      "2.51",
+      "2.66",
+      "2.100",
+      "2.103",
+      "2.106"
+     ]
+    },
+    {
+     "id": "chieu-dstt",
+     "subject": "dstt",
+     "title": "Chiều",
+     "items": [
+      "Hệ phương trình tuyến tính",
+      "Hạng ma trận"
+     ]
+    },
+    {
+     "id": "toi-hoa",
+     "subject": "hoa",
+     "title": "Tối: Hoá từ gốc 1",
+     "items": [
+      "Mục 1 Nguyên tử",
+      "Mục 2 Cấu hình electron",
+      "Mục 3 Số lượng tử",
+      "Mục 4 Bảng tuần hoàn",
+      "Mục 5 Quy luật biến đổi",
+      "Mục 6 Liên kết",
+      "27 câu trắc nghiệm"
+     ]
+    }
+   ]
+  },
+  "2026-12-29": {
+   "label": "Không gian vector, Mạch C3, nhiệt hoá học",
+   "tasks": [
+    {
+     "id": "sang-dstt",
+     "subject": "dstt",
+     "title": "Sáng",
+     "items": [
+      "Không gian vector",
+      "Cơ sở, số chiều"
+     ]
+    },
+    {
+     "id": "chieu-mach",
+     "subject": "mach",
+     "title": "Chiều: C3",
+     "items": [
+      "3.11",
+      "3.27",
+      "3.38",
+      "3.39"
+     ]
+    },
+    {
+     "id": "toi-hoa",
+     "subject": "hoa",
+     "title": "Tối",
+     "items": [
+      "Nhiệt hoá học"
+     ]
+    }
+   ]
+  },
+  "2026-12-30": {
+   "label": "Mạch C3, ánh xạ tuyến tính, động học",
+   "tasks": [
+    {
+     "id": "sang-mach",
+     "subject": "mach",
+     "title": "Sáng: C3",
+     "items": [
+      "3.84",
+      "3.87",
+      "3.88",
+      "3.90"
+     ]
+    },
+    {
+     "id": "chieu-dstt",
+     "subject": "dstt",
+     "title": "Chiều",
+     "items": [
+      "Ánh xạ tuyến tính"
+     ]
+    },
+    {
+     "id": "toi-hoa",
+     "subject": "hoa",
+     "title": "Tối",
+     "items": [
+      "Động học",
+      "Cân bằng"
+     ]
+    }
+   ]
+  },
+  "2026-12-31": {
+   "label": "Trị riêng, dung dịch và điện hoá. Tối nghỉ",
+   "tasks": [
+    {
+     "id": "sang-dstt",
+     "subject": "dstt",
+     "title": "Sáng",
+     "items": [
+      "Trị riêng, chéo hoá",
+      "Dạng toàn phương"
+     ]
+    },
+    {
+     "id": "chieu-hoa",
+     "subject": "hoa",
+     "title": "Chiều",
+     "items": [
+      "Dung dịch, pH",
+      "Điện hoá"
+     ]
+    }
+   ]
+  },
+  "2027-01-01": {
+   "label": "Ôn lại Hoá, Mạch quá độ",
+   "tasks": [
+    {
+     "id": "sang-hoa",
+     "subject": "hoa",
+     "title": "Sáng",
+     "items": [
+      "Làm lại câu sai chương 1–4",
+      "Thêm trắc nghiệm"
+     ]
+    },
+    {
+     "id": "chieu-mach",
+     "subject": "mach",
+     "title": "Chiều: C6 quá độ",
+     "items": [
+      "6.1",
+      "6.4",
+      "6.6",
+      "6.16",
+      "6.20"
+     ]
+    },
+    {
+     "id": "toi-hoa",
+     "subject": "hoa",
+     "title": "Tối",
+     "items": [
+      "Bài tập trộn các chương"
+     ]
+    }
+   ]
+  },
+  "2027-01-02": {
+   "label": "Đề ĐSTT bấm giờ, Mạch C7",
+   "tasks": [
+    {
+     "id": "sang-dstt",
+     "subject": "dstt",
+     "title": "Sáng",
+     "items": [
+      "Đề 1 bấm giờ",
+      "Sửa lỗi đề 1"
+     ]
+    },
+    {
+     "id": "chieu-mach",
+     "subject": "mach",
+     "title": "Chiều: C7",
+     "items": [
+      "7.43",
+      "7.45",
+      "7.13",
+      "7.14",
+      "7.16",
+      "7.19",
+      "7.21",
+      "7.22"
+     ]
+    },
+    {
+     "id": "toi-hoa",
+     "subject": "hoa",
+     "title": "Tối",
+     "items": [
+      "Tóm tắt lý thuyết và công thức"
+     ]
+    }
+   ]
+  },
+  "2027-01-03": {
+   "label": "Đề ĐSTT số 2, ngủ trước 23h",
+   "tasks": [
+    {
+     "id": "sang-dstt",
+     "subject": "dstt",
+     "title": "Sáng",
+     "items": [
+      "Đề 2 bấm giờ"
+     ]
+    },
+    {
+     "id": "chieu-dstt",
+     "subject": "dstt",
+     "title": "Chiều",
+     "items": [
+      "Ôn lại câu sai"
+     ]
+    },
+    {
+     "id": "toi-dstt",
+     "subject": "dstt",
+     "title": "Tối",
+     "items": [
+      "Tờ tóm tắt công thức"
+     ]
+    }
+   ]
+  },
+  "2027-01-04": {
+   "label": "THI Đại số tuyến tính 13g00, phòng A2-203",
+   "tasks": [
+    {
+     "id": "sang-dstt",
+     "subject": "dstt",
+     "title": "Sáng, trước khi thi",
+     "items": [
+      "Đọc lại công thức"
+     ]
+    },
+    {
+     "id": "toi-hoa",
+     "subject": "hoa",
+     "title": "Tối",
+     "items": [
+      "Hoá: làm đề thử",
+      "Sửa lỗi đề thử"
+     ]
+    }
+   ]
+  },
+  "2027-01-05": {
+   "label": "THI Hoá đại cương 13g00, phòng A2-401",
+   "tasks": [
+    {
+     "id": "sang-hoa",
+     "subject": "hoa",
+     "title": "Sáng, trước khi thi",
+     "items": [
+      "Ôn câu sai và công thức"
+     ]
+    },
+    {
+     "id": "toi-mach",
+     "subject": "mach",
+     "title": "Tối: C4 ba pha",
+     "items": [
+      "4.3",
+      "4.8",
+      "4.24"
+     ]
+    }
+   ]
+  },
+  "2027-01-06": {
+   "label": "Mạch: quá độ, mạng 2 cửa, làm đề",
+   "tasks": [
+    {
+     "id": "sang-mach",
+     "subject": "mach",
+     "title": "Sáng: C6 và C5",
+     "items": [
+      "6.31",
+      "6.35",
+      "6.37",
+      "5.31",
+      "5.38",
+      "5.39"
+     ]
+    },
+    {
+     "id": "chieu-mach",
+     "subject": "mach",
+     "title": "Chiều",
+     "items": [
+      "Đề HK1 2019-2020 (90 phút)",
+      "Sửa lỗi đề"
+     ]
+    },
+    {
+     "id": "toi-mach",
+     "subject": "mach",
+     "title": "Tối",
+     "items": [
+      "Tờ tóm tắt công thức"
+     ]
+    }
+   ]
+  },
+  "2027-01-07": {
+   "label": "THI Mạch điện 09g45, phòng B304",
+   "tasks": []
+  }
+ },
+ "materials": {
+  "mach-co-cho": {
+   "title": "Bài cô cho ghi (C2, C3, C4, C5, C7)",
+   "subject": "mach",
+   "kind": "bai",
+   "dates": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2027-01-02",
+    "2027-01-05",
+    "2027-01-06"
+   ],
+   "note": "Đáp số ở cuối file",
+   "order": 0,
+   "size": 954594,
+   "pages": 19,
+   "assetId": "mach-co-cho.pdf"
+  },
+  "mach-ngay-2712": {
+   "title": "Phiếu Mạch làm lúc đi làm (8 câu)",
+   "subject": "mach",
+   "kind": "bai",
+   "dates": [
+    "2026-12-27"
+   ],
+   "note": "",
+   "order": 1,
+   "size": 125849,
+   "pages": 2,
+   "assetId": "mach-ngay-2712.pdf"
+  },
+  "mach-toi-2712": {
+   "title": "Phiếu tối: chương 1 và biến đổi tương đương",
+   "subject": "mach",
+   "kind": "bai",
+   "dates": [],
+   "note": "Làm thêm",
+   "order": 2,
+   "size": 242844,
+   "pages": 5,
+   "assetId": "mach-toi-2712.pdf"
+  },
+  "dstt-ngay-2712": {
+   "title": "Phiếu ĐSTT làm lúc đi làm (8 câu)",
+   "subject": "dstt",
+   "kind": "bai",
+   "dates": [
+    "2026-12-27"
+   ],
+   "note": "",
+   "order": 29,
+   "size": 111461,
+   "pages": 2,
+   "assetId": "dstt-ngay-2712.pdf"
+  },
+  "dstt-toi-2712": {
+   "title": "Phiếu ĐSTT buổi tối: ma trận, định thức",
+   "subject": "dstt",
+   "kind": "bai",
+   "dates": [
+    "2026-12-27"
+   ],
+   "note": "",
+   "order": 30,
+   "size": 215656,
+   "pages": 5,
+   "assetId": "dstt-toi-2712.pdf"
+  },
+  "hoa-ngay-2712": {
+   "title": "Phiếu Hoá làm lúc đi làm (10 câu)",
+   "subject": "hoa",
+   "kind": "bai",
+   "dates": [
+    "2026-12-27"
+   ],
+   "note": "",
+   "order": 59,
+   "size": 114855,
+   "pages": 2,
+   "assetId": "hoa-ngay-2712.pdf"
+  },
+  "hoa-toi-2712": {
+   "title": "Phiếu Hoá buổi tối: chương 1",
+   "subject": "hoa",
+   "kind": "bai",
+   "dates": [
+    "2026-12-27"
+   ],
+   "note": "",
+   "order": 60,
+   "size": 483475,
+   "pages": 4,
+   "assetId": "hoa-toi-2712.pdf"
+  },
+  "hoa-tugoc-1": {
+   "title": "Hoá từ gốc 1: nguyên tử, liên kết",
+   "subject": "hoa",
+   "kind": "bai",
+   "dates": [
+    "2026-12-28",
+    "2027-01-01"
+   ],
+   "note": "27 câu trắc nghiệm có đáp án",
+   "order": 61,
+   "size": 62902,
+   "pages": 7,
+   "assetId": "hoa-tugoc-1.pdf"
+  }
+ }
+}

@@ -1,0 +1,2815 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Không gian ôn thi</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --border: #dfe3ea;
+  --text: #161b26;
+  --muted: #5a6578;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --ok: #15803d;
+  --ok-bg: rgba(21, 128, 61, 0.13);
+  --err: #dc2626;
+  --err-bg: rgba(220, 38, 38, 0.12);
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --warn-border: #f59e0b;
+  --mach: #c2410c;
+  --mach-bg: rgba(194, 65, 12, 0.12);
+  --dstt: #1d4ed8;
+  --dstt-bg: rgba(29, 78, 216, 0.12);
+  --hoa: #047857;
+  --hoa-bg: rgba(4, 120, 87, 0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  accent-color: var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f131a;
+    --surface: #171d27;
+    --surface-2: #202836;
+    --border: #2c3648;
+    --text: #eef2f7;
+    --muted: #9aa6bc;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.16);
+    --ok: #4ade80;
+    --ok-bg: rgba(74, 222, 128, 0.16);
+    --err: #f87171;
+    --err-bg: rgba(248, 113, 113, 0.16);
+    --warn: #fbbf24;
+    --warn-bg: rgba(245, 158, 11, 0.16);
+    --warn-border: #d97706;
+    --mach: #fb923c;
+    --mach-bg: rgba(251, 146, 60, 0.16);
+    --dstt: #60a5fa;
+    --dstt-bg: rgba(96, 165, 250, 0.16);
+    --hoa: #34d399;
+    --hoa-bg: rgba(52, 211, 153, 0.16);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  min-height: 44px;
+  min-width: 44px;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+button:hover:not(:disabled) { background: var(--surface-2); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+@media (prefers-color-scheme: dark) {
+  .btn-primary { color: #0a101c; }
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.07); background: var(--accent); }
+.btn-danger {
+  background: var(--err);
+  border-color: var(--err);
+  color: #ffffff;
+  font-weight: 600;
+}
+.btn-danger:hover:not(:disabled) { filter: brightness(1.07); background: var(--err); }
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  padding: 6px 10px;
+  min-height: 44px;
+  min-width: 44px;
+}
+.btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+
+.banner {
+  padding: 8px 12px;
+  font-size: 13px;
+  text-align: center;
+  border-bottom: 1px solid var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-weight: 600;
+}
+.banner.error {
+  background: var(--err-bg);
+  border-bottom-color: var(--err);
+  color: var(--err);
+}
+.hidden { display: none !important; }
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 12px;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0;
+}
+.app-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.sync-pill {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface-2);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 8px rgba(16, 24, 40, 0.08);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+}
+.tab-btn {
+  position: relative;
+  border: none;
+  border-top: 2.5px solid transparent;
+  border-bottom: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 6px 2px;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 56px;
+  min-width: 0;
+}
+.tab-btn svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.tab-btn:hover { background: var(--surface-2); }
+.tab-btn[aria-selected="true"] {
+  color: var(--accent);
+  border-top-color: var(--accent);
+}
+.tab-badge {
+  position: absolute;
+  top: 4px;
+  right: max(6px, calc(50% - 24px));
+  font-size: 10.5px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--err);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 12px 12px calc(76px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 700px) {
+  .header-inner { padding: 10px 12px 0; }
+  .header-top { margin-bottom: 8px; }
+  .tabs {
+    position: static;
+    border-top: none;
+    box-shadow: none;
+    padding-bottom: 0;
+    grid-template-columns: repeat(5, auto);
+    justify-content: start;
+    gap: 4px;
+  }
+  .tab-btn {
+    flex-direction: row;
+    border-top: none;
+    border-bottom: 2.5px solid transparent;
+    padding: 8px 12px 10px;
+    font-size: 14px;
+    min-height: 44px;
+    gap: 6px;
+  }
+  .tab-btn svg { width: 17px; height: 17px; }
+  .tab-btn[aria-selected="true"] {
+    border-top-color: transparent;
+    border-bottom-color: var(--accent);
+  }
+  .tab-badge {
+    position: static;
+    font-size: 11px;
+    padding: 2px 6px;
+    background: var(--err-bg);
+    color: var(--err);
+  }
+  .container { padding: 14px 12px 40px; }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.muted { color: var(--muted); font-size: 13px; }
+
+/* Date bar & strip */
+.date-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.date-nav-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.date-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.date-input {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 16px;
+  max-width: 100%;
+}
+.date-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 2px 4px;
+  margin-top: 6px;
+  scrollbar-width: none;
+}
+.date-strip::-webkit-scrollbar { display: none; }
+.day-chip {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 54px;
+  min-height: 48px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.2;
+}
+.day-chip-wk { font-size: 11px; color: var(--muted); font-weight: 600; }
+.day-chip-dm { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.day-chip.is-today { border-color: var(--accent); }
+.day-chip[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.day-chip[aria-selected="true"] .day-chip-wk { color: rgba(255, 255, 255, 0.85); }
+@media (prefers-color-scheme: dark) {
+  .day-chip[aria-selected="true"] { color: #0a101c; }
+  .day-chip[aria-selected="true"] .day-chip-wk { color: rgba(10, 16, 28, 0.78); }
+}
+.day-chip-done {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ok);
+}
+.day-chip[aria-selected="true"] .day-chip-done { color: inherit; }
+.date-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.day-label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.today-jump {
+  font-size: 13px;
+  padding: 6px 12px;
+  min-height: 44px;
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+/* Subject badges */
+.subj-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.subj-mach { background: var(--mach-bg); color: var(--mach); }
+.subj-dstt { background: var(--dstt-bg); color: var(--dstt); }
+.subj-hoa  { background: var(--hoa-bg); color: var(--hoa); }
+
+/* Subject group & task list */
+.subject-card {
+  border-left: 4px solid var(--border);
+}
+.subject-card[data-subject="mach"] { border-left-color: var(--mach); }
+.subject-card[data-subject="dstt"] { border-left-color: var(--dstt); }
+.subject-card[data-subject="hoa"]  { border-left-color: var(--hoa); }
+
+.task-block {
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.task-block:first-of-type {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+.task-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.item-row {
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  margin-bottom: 8px;
+}
+.item-row:last-child { margin-bottom: 0; }
+.item-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.item-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.item-name {
+  font-weight: 600;
+  font-size: 14.5px;
+  word-break: break-word;
+  line-height: 1.25;
+}
+.extra-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 0;
+}
+.extra-chip {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.status-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface);
+  flex-shrink: 0;
+}
+.st-btn {
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0 7px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--muted);
+}
+.st-btn:last-child { border-right: none; }
+.st-btn[aria-pressed="true"][data-status=""] {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.st-btn[aria-pressed="true"][data-status="dung"] {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.st-btn[aria-pressed="true"][data-status="sai"] {
+  background: var(--err-bg);
+  color: var(--err);
+}
+.note-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  background: var(--surface);
+  color: var(--muted);
+}
+.note-toggle-btn.has-note,
+.note-toggle-btn[aria-expanded="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.item-note-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 0 2px 4px;
+}
+.item-note-input, .text-input, .select-input, .textarea-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 9px 10px;
+  font-size: 16px;
+  min-height: 44px;
+  min-width: 0;
+}
+.item-note-input { padding: 8px 10px; font-size: 16px; min-height: 44px; }
+.textarea-input {
+  min-height: 88px;
+  resize: vertical;
+  display: block;
+}
+.save-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.save-hint.error { color: var(--err); }
+
+/* Forms */
+.form-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.form-row > .select-input { flex: 0 1 155px; min-width: 130px; }
+.form-row > .text-input { flex: 1 1 160px; }
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.file-picker-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+}
+.file-picker-btn:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.file-picker-btn:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.file-input-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: 16px;
+}
+.file-selected {
+  font-size: 13.5px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  word-break: break-word;
+}
+.msg-inline {
+  font-size: 13px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}
+.msg-inline.error { background: var(--err-bg); color: var(--err); }
+.msg-inline.ok { background: var(--ok-bg); color: var(--ok); }
+
+/* File list */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.file-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.file-info {
+  min-width: 0;
+  flex: 1;
+}
+.file-link {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  word-break: break-word;
+}
+.file-link:hover { text-decoration: underline; }
+.file-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.file-note {
+  font-size: 13px;
+  margin-top: 4px;
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* Filter chips */
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.chip-btn {
+  border-radius: 999px;
+  padding: 6px 14px;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--muted);
+}
+.chip-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Mistake card */
+.mistake-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mistake-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mistake-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.mini-btn {
+  padding: 6px 12px;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Progress & Countdown */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 520px) {
+  .countdown-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.exam-box {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.exam-remain {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 6px 0 2px;
+}
+.exam-date { font-size: 12px; color: var(--muted); }
+
+.prog-block { margin-bottom: 12px; }
+.prog-block:last-child { margin-bottom: 0; }
+.prog-label-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+.bar-fill.ok { background: var(--ok); }
+.bar-fill.mach { background: var(--mach); }
+.bar-fill.dstt { background: var(--dstt); }
+.bar-fill.hoa  { background: var(--hoa); }
+
+.empty-box {
+  text-align: center;
+  padding: 20px 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Native confirmation dialog */
+dialog {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  padding: 16px;
+  width: min(92vw, 360px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgba(15, 20, 30, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.dialog-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.dialog-body {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--muted);
+  word-break: break-word;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.file-thumb { display: block; width: 100%; max-height: 420px; object-fit: contain; margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; }
+
+.tick { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--ok); cursor: pointer; }
+.tick-label { display: flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 4px; cursor: pointer; flex: 1 1 0; }
+.item-row.is-done .item-name, .plan-row.is-done .item-name { color: var(--muted); text-decoration: line-through; }
+.doc-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 10px; margin-top: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.doc-row:hover { border-color: var(--accent); }
+.doc-main { flex: 1; min-width: 0; }
+.doc-title { display: block; font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.doc-meta { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.doc-open { flex: none; font-size: 13px; font-weight: 600; color: var(--accent); }
+.day-progress { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.plan-day { padding: 0; }
+.plan-day > summary { display: flex; align-items: center; gap: 10px; padding: 12px; cursor: pointer; list-style: none; }
+.plan-day > summary::-webkit-details-marker { display: none; }
+.plan-day > summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--muted); flex: none; }
+.plan-day[open] > summary::after { content: "−"; }
+.plan-day.is-today { border-color: var(--accent); }
+.plan-head { flex: 1; min-width: 0; }
+.plan-date { font-weight: 700; font-size: 14px; }
+.plan-label { font-size: 13px; color: var(--muted); }
+.plan-body { padding: 0 12px 12px; }
+.plan-group { margin-top: 10px; }
+.plan-group-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.plan-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border); }
+.plan-row:last-child { border-bottom: 0; }
+.plan-mark { font-size: 12.5px; font-weight: 600; flex: none; }
+.plan-mark.dung { color: var(--ok); } .plan-mark.sai { color: var(--err); }
+.lib-head { margin: 18px 0 0; font-size: 14px; }
+#viewer { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); overflow: hidden; }
+#viewer[open] { display: flex; flex-direction: column; }
+.viewer-bar { display: flex; align-items: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left)); background: var(--surface); border-bottom: 1px solid var(--border); }
+.viewer-title { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.viewer-bar button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.viewer-note { padding: 8px calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left)); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.viewer-note a { color: var(--accent); padding: 6px 0; }
+#viewer-pages { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; padding: 0 8px calc(24px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+#viewer-pages-inner { transform-origin: 50% 0; will-change: transform; }
+.pdf-page { background: #fff; margin: 0 auto 8px; border: 1px solid var(--border); }
+.pdf-page canvas, .pdf-page img { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="demo-banner" class="banner hidden">Chế độ thử (dữ liệu giả trong bộ nhớ)</div>
+<div id="timeout-banner" class="banner hidden">Quá 10 giây chưa nhận được dữ liệu. Kiểm tra kết nối hoặc tải lại trang.</div>
+<div id="env-error-banner" class="banner error hidden"></div>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <h1 class="app-title">Không gian ôn thi</h1>
+      <span id="sync-status" class="sync-pill">Đang kết nối...</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Điều hướng chính">
+      <button type="button" class="tab-btn" role="tab" id="tab-today" aria-selected="true" aria-controls="panel-today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+        <span>Hôm nay</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-plan" aria-selected="false" aria-controls="panel-plan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span>Lịch</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-docs" aria-selected="false" aria-controls="panel-docs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        <span>Tài liệu</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-mistakes" aria-selected="false" aria-controls="panel-mistakes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>Sổ lỗi</span>
+        <span id="mistake-count-badge" class="tab-badge hidden">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-progress" aria-selected="false" aria-controls="panel-progress">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></svg>
+        <span>Tiến độ</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: HÔM NAY -->
+  <section id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+    <div class="card">
+      <div class="date-bar">
+        <button type="button" id="btn-prev-day" class="date-nav-btn" aria-label="Ngày trước">&lsaquo;</button>
+        <div class="date-center">
+          <input type="date" id="date-picker" class="date-input" aria-label="Chọn ngày ôn thi">
+        </div>
+        <button type="button" id="btn-next-day" class="date-nav-btn" aria-label="Ngày sau">&rsaquo;</button>
+      </div>
+      <div id="date-strip" class="date-strip hidden" role="listbox" aria-label="Chọn nhanh ngày ôn"></div>
+      <div class="date-meta">
+        <div>
+          <div id="weekday-text" style="font-weight:600;font-size:14px;"></div>
+          <div id="day-label-text" class="day-label"></div>
+        </div>
+        <button type="button" id="btn-jump-today" class="today-jump hidden">Về hôm nay</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">File cần làm</h2>
+        <span id="day-progress" class="day-progress"></span>
+      </div>
+      <div id="day-docs"></div>
+    </div>
+
+    <div id="tasks-container"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Thêm bài ngoài kế hoạch</h2>
+      </div>
+      <form id="extra-form" class="form-row">
+        <select id="extra-subject" class="select-input" aria-label="Chọn môn">
+          <option value="mach">Mạch điện</option>
+          <option value="dstt">Đại số tuyến tính</option>
+          <option value="hoa">Hoá đại cương</option>
+        </select>
+        <input type="text" id="extra-item" class="text-input" placeholder="Tên bài (VD: 3.12, Đề 2024...)" maxlength="120" required>
+        <button type="submit" id="extra-submit" class="btn-primary">Thêm</button>
+      </form>
+      <div id="extra-msg" class="msg-inline hidden"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Ghi chú trong ngày</h2>
+        <span id="daily-note-status" class="save-hint"></span>
+      </div>
+      <textarea id="daily-note-input" class="textarea-input" placeholder="Ghi lại ý chính, chỗ cần xem lại hoặc kế hoạch ngày mai..."></textarea>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Bài làm của bạn</h2>
+        <span id="files-count-label" class="muted"></span>
+      </div>
+      <form id="upload-form" class="form-stack">
+        <div class="form-row">
+          <select id="file-subject" class="select-input" aria-label="Chọn môn cho tệp">
+            <option value="mach">Mạch điện</option>
+            <option value="dstt">Đại số tuyến tính</option>
+            <option value="hoa">Hoá đại cương</option>
+          </select>
+          <input type="text" id="file-note" class="text-input" placeholder="Ghi chú ngắn cho tệp (không bắt buộc)" maxlength="160">
+        </div>
+        <label class="file-picker-btn" for="file-input">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Chụp hoặc chọn ảnh bài làm</span>
+          <input type="file" id="file-input" class="file-input-sr" multiple accept="image/*,application/pdf,video/*,text/*,.csv,.md,.json" aria-label="Chụp hoặc chọn ảnh bài làm">
+        </label>
+        <div id="file-selected-info" class="file-selected hidden"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="muted">Ảnh, PDF, video, text... tối đa 32 MiB/tệp</span>
+          <button type="submit" id="upload-submit" class="btn-primary">Tải lên</button>
+        </div>
+      </form>
+      <div id="upload-msg" class="msg-inline hidden"></div>
+      <div id="files-list" class="file-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2 class="card-title">Báo kết quả cho Claude</h2></div>
+      <button type="button" id="copy-day" class="btn-primary" style="width:100%">Chép kết quả ngày này</button>
+      <div id="copy-msg" class="muted" role="status" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" class="hidden">
+    <div id="plan-list"></div>
+  </section>
+
+  <section id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" class="hidden">
+    <div id="doc-filters" class="filter-bar" role="group" aria-label="Lọc tài liệu theo môn"></div>
+    <div id="docs-list"></div>
+  </section>
+
+  <!-- TAB 2: SỔ LỖI -->
+  <section id="panel-mistakes" role="tabpanel" aria-labelledby="tab-mistakes" class="hidden">
+    <div id="mistake-filters" class="filter-bar" role="group" aria-label="Lọc sổ lỗi theo môn"></div>
+    <div id="mistakes-list"></div>
+  </section>
+
+  <!-- TAB 3: TIẾN ĐỘ -->
+  <section id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" class="hidden">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Đếm ngược ngày thi</h2>
+      </div>
+      <div id="countdown-grid" class="countdown-grid"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Tiến độ theo môn</h2>
+      </div>
+      <div id="progress-bars"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <span id="viewer-title" class="viewer-title"></span>
+    <button type="button" id="viewer-out" aria-label="Thu nhỏ">−</button>
+    <button type="button" id="viewer-in" aria-label="Phóng to">+</button>
+    <button type="button" id="viewer-close">Đóng</button>
+  </div>
+  <div class="viewer-note"><span id="viewer-status" role="status"></span><a id="viewer-link" target="_blank" rel="noopener noreferrer">Mở tab mới</a></div>
+  <div id="viewer-pages"><div id="viewer-pages-inner"></div></div>
+</dialog>
+
+<dialog id="confirm-dialog" closedby="any" aria-labelledby="confirm-title">
+  <h1 id="confirm-title" class="dialog-title">Xác nhận xoá</h1>
+  <p id="confirm-body" class="dialog-body"></p>
+  <form method="dialog" class="dialog-actions">
+    <button value="cancel" autofocus>Huỷ</button>
+    <button value="confirm" class="btn-danger">Xoá</button>
+  </form>
+</dialog>
+
+<script src="pdf.min.js" defer></script>
+<script src="local.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const SUBJECTS = [
+    { id: 'mach', name: 'Mạch điện', short: 'Mạch điện', exam: [2027, 0, 7, 9, 45] },
+    { id: 'dstt', name: 'Đại số tuyến tính', short: 'ĐSTT', exam: [2027, 0, 4, 13, 0] },
+    { id: 'hoa',  name: 'Hoá đại cương', short: 'Hoá', exam: [2027, 0, 5, 13, 0] }
+  ];
+  const SUBJECT_MAP = Object.fromEntries(SUBJECTS.map(s => [s.id, s]));
+  const MAX_FILE_BYTES = 32 * 1024 * 1024;
+  const NOTE_DEBOUNCE_MS = 800;
+  const LOAD_TIMEOUT_MS = 10000;
+  const COLLECTIONS = ['days', 'progress', 'extra', 'notes', 'files', 'materials'];
+
+  // ---------- Helpers ----------
+  function formatLocalDate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+  function parseLocalDate(str) {
+    const parts = (str || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return new Date();
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+  function shiftDate(str, deltaDays) {
+    const d = parseLocalDate(str);
+    d.setDate(d.getDate() + deltaDays);
+    return formatLocalDate(d);
+  }
+  function formatWeekdayVi(str) {
+    const d = parseLocalDate(str);
+    const days = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    return `${days[d.getDay()]}, ${dd}/${mm}/${d.getFullYear()}`;
+  }
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes < 0) return '';
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+  function slugifySegment(raw) {
+    const ascii = String(raw || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D')
+      .trim()
+      .replace(/\s+/g, '_')
+      .replace(/[^A-Za-z0-9_.\-~:@+]/g, '_');
+    return ascii || 'item';
+  }
+  function makeProgressId(date, taskId, item) {
+    return `${slugifySegment(date)}__${slugifySegment(taskId)}__${slugifySegment(item)}`;
+  }
+  function cloneData(val) {
+    if (val === null || typeof val !== 'object') return val;
+    if (Array.isArray(val)) return val.map(cloneData);
+    const out = {};
+    for (const k of Object.keys(val)) out[k] = cloneData(val[k]);
+    return out;
+  }
+  function el(tag, props, ...children) {
+    const node = document.createElement(tag);
+    if (props) {
+      for (const [k, v] of Object.entries(props)) {
+        if (v === undefined || v === null) continue;
+        if (k === 'className') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k === 'dataset') {
+          for (const [dk, dv] of Object.entries(v)) node.dataset[dk] = dv;
+        } else if (k.startsWith('on') && typeof v === 'function') {
+          node.addEventListener(k.slice(2).toLowerCase(), v);
+        } else {
+          node.setAttribute(k, String(v));
+        }
+      }
+    }
+    for (const c of children) {
+      if (c === undefined || c === null) continue;
+      node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    }
+    return node;
+  }
+
+  // ---------- App State ----------
+  const todayStr = formatLocalDate(new Date());
+  const state = {
+    tab: 'today',
+    date: todayStr,
+    mistakeFilter: 'all',
+    isDemo: false,
+    db: null,
+    assets: null,
+    loaded: new Set(),
+    fromCache: false,
+    days: new Map(),      // date -> { label, tasks }
+    progress: new Map(),  // id -> { date, subject, item, status, note, updatedAt }
+    extra: new Map(),     // id -> { date, subject, item, createdAt }
+    notes: new Map(),     // date -> { text, updatedAt }
+    files: new Map(),     // id -> { date, subject, assetId, name, contentType, size, note, createdAt }
+    materials: new Map(), // id -> { title, subject, kind, dates, assetId, size, pages, note, createdAt }
+    docFilter: 'all',
+    demoAssetUrls: new Map()
+  };
+
+  // Per-doc write serialization (max 1 write in flight per doc path, coalescing latest)
+  const docWriteQueues = new Map();
+  function enqueueDocWrite(docPath, taskFn) {
+    let q = docWriteQueues.get(docPath);
+    if (!q) {
+      q = { running: false, pending: null };
+      docWriteQueues.set(docPath, q);
+    }
+    if (q.running) {
+      return new Promise((resolve, reject) => {
+        if (q.pending) q.pending.resolve('superseded');
+        q.pending = { taskFn, resolve, reject };
+      });
+    }
+    return runQueue(docPath, q, taskFn);
+  }
+  async function runQueue(docPath, q, firstFn) {
+    q.running = true;
+    let firstResult;
+    let firstError;
+    let hasFirstError = false;
+    try {
+      try {
+        firstResult = await firstFn();
+      } catch (err) {
+        firstError = err;
+        hasFirstError = true;
+      }
+      while (q.pending) {
+        const next = q.pending;
+        q.pending = null;
+        try {
+          next.resolve(await next.taskFn());
+        } catch (err) {
+          next.reject(err);
+        }
+      }
+    } finally {
+      q.running = false;
+      if (!q.pending) docWriteQueues.delete(docPath);
+    }
+    if (hasFirstError) throw firstError;
+    return firstResult;
+  }
+
+  // Dirty input trackers so snapshots never clobber typing
+  const dirtyItemNotes = new Map(); // progressId -> { timer, value }
+  const dirtyDailyNotes = new Map(); // date -> { timer, value }
+  const openItemNotes = new Set();   // progressIds explicitly opened
+  const closedItemNotes = new Set(); // progressIds explicitly closed
+
+  function createNoteIcon() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.9');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    const p1 = document.createElementNS(ns, 'path');
+    p1.setAttribute('d', 'M12 20h9');
+    const p2 = document.createElementNS(ns, 'path');
+    p2.setAttribute('d', 'M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4z');
+    svg.appendChild(p1);
+    svg.appendChild(p2);
+    return svg;
+  }
+
+  // DOM refs
+  const dom = {
+    demoBanner: document.getElementById('demo-banner'),
+    timeoutBanner: document.getElementById('timeout-banner'),
+    envErrorBanner: document.getElementById('env-error-banner'),
+    syncStatus: document.getElementById('sync-status'),
+    tabToday: document.getElementById('tab-today'),
+    tabMistakes: document.getElementById('tab-mistakes'),
+    tabProgress: document.getElementById('tab-progress'),
+    mistakeBadge: document.getElementById('mistake-count-badge'),
+    panelToday: document.getElementById('panel-today'),
+    panelMistakes: document.getElementById('panel-mistakes'),
+    panelProgress: document.getElementById('panel-progress'),
+    btnPrevDay: document.getElementById('btn-prev-day'),
+    btnNextDay: document.getElementById('btn-next-day'),
+    datePicker: document.getElementById('date-picker'),
+    dateStrip: document.getElementById('date-strip'),
+    weekdayText: document.getElementById('weekday-text'),
+    dayLabelText: document.getElementById('day-label-text'),
+    btnJumpToday: document.getElementById('btn-jump-today'),
+    tasksContainer: document.getElementById('tasks-container'),
+    extraForm: document.getElementById('extra-form'),
+    extraSubject: document.getElementById('extra-subject'),
+    extraItem: document.getElementById('extra-item'),
+    extraSubmit: document.getElementById('extra-submit'),
+    extraMsg: document.getElementById('extra-msg'),
+    dailyNoteInput: document.getElementById('daily-note-input'),
+    dailyNoteStatus: document.getElementById('daily-note-status'),
+    uploadForm: document.getElementById('upload-form'),
+    fileSubject: document.getElementById('file-subject'),
+    fileNote: document.getElementById('file-note'),
+    fileInput: document.getElementById('file-input'),
+    fileSelectedInfo: document.getElementById('file-selected-info'),
+    uploadSubmit: document.getElementById('upload-submit'),
+    uploadMsg: document.getElementById('upload-msg'),
+    filesList: document.getElementById('files-list'),
+    filesCountLabel: document.getElementById('files-count-label'),
+    mistakeFilters: document.getElementById('mistake-filters'),
+    mistakesList: document.getElementById('mistakes-list'),
+    countdownGrid: document.getElementById('countdown-grid'),
+    progressBars: document.getElementById('progress-bars'),
+    confirmDialog: document.getElementById('confirm-dialog'),
+    confirmTitle: document.getElementById('confirm-title'),
+    confirmBody: document.getElementById('confirm-body')
+  };
+
+  // ---------- Confirmation Dialog (Native <dialog>, no confirm/alert/prompt) ----------
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e, d) => {
+      const r = d.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOut = false;
+    dom.confirmDialog.addEventListener('pointerdown', e => { pressedOut = outside(e, dom.confirmDialog); });
+    dom.confirmDialog.addEventListener('pointerup', e => {
+      if (pressedOut && outside(e, dom.confirmDialog)) dom.confirmDialog.close('');
+    });
+  }
+
+  function askConfirm(title, message) {
+    return new Promise(resolve => {
+      dom.confirmTitle.textContent = title;
+      dom.confirmBody.textContent = message;
+      dom.confirmDialog.returnValue = '';
+      const onClose = () => {
+        const confirmed = dom.confirmDialog.returnValue === 'confirm';
+        dom.confirmDialog.returnValue = '';
+        resolve(confirmed);
+      };
+      dom.confirmDialog.addEventListener('close', onClose, { once: true });
+      dom.confirmDialog.showModal();
+    });
+  }
+
+  function showInlineMsg(node, text, kind) {
+    if (!text) {
+      node.textContent = '';
+      node.className = 'msg-inline hidden';
+      return;
+    }
+    node.textContent = text;
+    node.className = `msg-inline ${kind || 'ok'}`;
+  }
+
+  // ---------- In-memory Mock (ONLY when window.claude is undefined) ----------
+  function createDemoEnv() {
+    let idSeq = 1;
+    const store = new Map(COLLECTIONS.map(c => [c, new Map()]));
+    const listeners = new Map(COLLECTIONS.map(c => [c, new Set()]));
+
+    function deepFreeze(o) {
+      if (o && typeof o === 'object') {
+        Object.freeze(o);
+        for (const k of Object.keys(o)) deepFreeze(o[k]);
+      }
+      return o;
+    }
+    function emit(colName) {
+      const col = store.get(colName);
+      const docs = Array.from(col.entries()).map(([id, data]) => ({
+        id,
+        data: () => deepFreeze(cloneData(data))
+      }));
+      const snap = { docs, metadata: { fromCache: false } };
+      for (const cb of listeners.get(colName)) {
+        queueMicrotask(() => cb(snap));
+      }
+    }
+    function parsePath(path) {
+      const segs = String(path).split('/').filter(Boolean);
+      return segs;
+    }
+    function docRef(colName, docId) {
+      return {
+        id: docId,
+        async get() {
+          const d = store.get(colName)?.get(docId);
+          return { exists: !!d, id: docId, data: () => (d ? deepFreeze(cloneData(d)) : undefined) };
+        },
+        async set(obj) {
+          if (!store.has(colName)) store.set(colName, new Map());
+          store.get(colName).set(docId, cloneData(obj));
+          emit(colName);
+        },
+        async update(obj) {
+          const cur = store.get(colName)?.get(docId) || {};
+          store.get(colName).set(docId, { ...cur, ...cloneData(obj) });
+          emit(colName);
+        },
+        async delete() {
+          store.get(colName)?.delete(docId);
+          emit(colName);
+        }
+      };
+    }
+    const mockDb = {
+      collection(colName) {
+        if (!store.has(colName)) store.set(colName, new Map());
+        if (!listeners.has(colName)) listeners.set(colName, new Set());
+        return {
+          doc(id) {
+            const docId = id || `demo_${Date.now()}_${idSeq++}`;
+            return docRef(colName, docId);
+          },
+          async add(obj) {
+            const docId = `demo_${Date.now()}_${idSeq++}`;
+            await docRef(colName, docId).set(obj);
+            return docRef(colName, docId);
+          },
+          onSnapshot(onNext) {
+            listeners.get(colName).add(onNext);
+            emit(colName);
+            return () => listeners.get(colName).delete(onNext);
+          }
+        };
+      },
+      doc(path) {
+        const segs = parsePath(path);
+        if (segs.length % 2 !== 0) throw new Error('Doc path must have even segments');
+        return docRef(segs[0], segs[1]);
+      }
+    };
+
+    const mockAssets = {
+      async upload(file) {
+        if (file.size > MAX_FILE_BYTES) throw new Error('Tệp vượt quá giới hạn 32 MiB');
+        const id = `demo_asset_${Date.now()}_${idSeq++}`;
+        const url = URL.createObjectURL(file);
+        state.demoAssetUrls.set(id, url);
+        return { id, url, sizeBytes: file.size, contentType: file.type || 'application/octet-stream' };
+      },
+      async delete(id) {
+        const url = state.demoAssetUrls.get(id);
+        if (url) {
+          URL.revokeObjectURL(url);
+          state.demoAssetUrls.delete(id);
+        }
+      }
+    };
+
+    // Seed sample data in memory ONLY for demo mode
+    function buildDemoPdfBlob() {
+      const objs = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n',
+        '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n'
+      ];
+      const stream = 'BT /F1 20 Tf 60 760 Td (On thi - Tai lieu PDF mau) Tj 0 -32 Td /F1 13 Tf (Bai 2.16, 2.24, 2.31 - Mach dien xoay chieu 1 pha) Tj ET';
+      objs.push(`5 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`);
+      let out = '%PDF-1.4\n';
+      const offsets = [0];
+      for (const o of objs) {
+        offsets.push(out.length);
+        out += o;
+      }
+      const xrefPos = out.length;
+      out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objs.length; i++) {
+        out += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+      }
+      out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+      return new Blob([out], { type: 'application/pdf' });
+    }
+
+    const tPrev = shiftDate(todayStr, -1);
+    const t0 = todayStr;
+    const t1 = shiftDate(todayStr, 1);
+    const t2 = shiftDate(todayStr, 2);
+    const t3 = shiftDate(todayStr, 3);
+    store.get('days').set(tPrev, {
+      label: 'Khởi động chương 1',
+      tasks: [
+        { id: 't_hoa_0', subject: 'hoa', title: 'Cấu tạo nguyên tử', items: ['1.2'] }
+      ]
+    });
+    store.get('days').set(t0, {
+      label: 'Ôn trọng tâm chương 2–3',
+      tasks: [
+        { id: 't_mach_1', subject: 'mach', title: 'Mạch điện xoay chiều 1 pha', items: ['2.16', '2.24', '2.31'] },
+        { id: 't_dstt_1', subject: 'dstt', title: 'Không gian vectơ & hạng ma trận', items: ['3.4', '3.9'] },
+        { id: 't_hoa_1',  subject: 'hoa',  title: 'Nhiệt động học hoá học', items: ['4.1', '4.7'] }
+      ]
+    });
+    store.get('days').set(t1, {
+      label: 'Luyện đề tổng hợp',
+      tasks: [
+        { id: 't_dstt_2', subject: 'dstt', title: 'Giá trị riêng & chéo hoá', items: ['5.2', '5.6'] }
+      ]
+    });
+    store.get('days').set(t2, {
+      label: 'Tổng ôn Hoá đại cương',
+      tasks: [
+        { id: 't_hoa_2', subject: 'hoa', title: 'Cân bằng hoá học', items: ['6.1', '6.4'] }
+      ]
+    });
+    store.get('days').set(t3, {
+      label: 'Mạch 3 pha & đề mẫu',
+      tasks: [
+        { id: 't_mach_2', subject: 'mach', title: 'Mạch điện 3 pha đối xứng', items: ['7.1'] }
+      ]
+    });
+    const p0 = makeProgressId(tPrev, 't_hoa_0', '1.2');
+    const p1 = makeProgressId(t0, 't_mach_1', '2.16');
+    const p2 = makeProgressId(t0, 't_mach_1', '2.24');
+    const p3 = makeProgressId(t0, 't_dstt_1', '3.4');
+    store.get('progress').set(p0, { date: tPrev, subject: 'hoa', item: '1.2', status: 'dung', done: true, note: '', updatedAt: Date.now() - 86400000 });
+    store.get('progress').set(p1, { date: t0, subject: 'mach', item: '2.16', status: 'dung', done: true, note: 'Đổi sang số phức ra nhanh', updatedAt: Date.now() - 3600000 });
+    store.get('progress').set(p2, { date: t0, subject: 'mach', item: '2.24', status: 'sai', done: true, note: 'Nhầm dấu góc pha tụ điện', updatedAt: Date.now() - 1800000 });
+    store.get('progress').set(p3, { date: t0, subject: 'dstt', item: '3.4', status: 'sai', done: true, note: 'Quên xét trường hợp m = 1', updatedAt: Date.now() - 900000 });
+    store.get('notes').set(t0, { text: 'Cần xem lại công thức công suất phản kháng trước khi ngủ.', updatedAt: Date.now() - 600000 });
+
+    const demoPdfId = 'demo_pdf_mach_ch2';
+    state.demoAssetUrls.set(demoPdfId, URL.createObjectURL(buildDemoPdfBlob()));
+    store.get('materials').set('mat_demo_1', {
+      title: 'Bài tập Mạch điện chương 2 (mẫu)',
+      subject: 'mach',
+      kind: 'bai',
+      dates: [t0],
+      assetId: demoPdfId,
+      pages: 1,
+      note: 'Tài liệu mẫu kiểm tra trình đọc PDF',
+      order: 1,
+      createdAt: Date.now() - 7200000
+    });
+
+    return { db: mockDb, assets: mockAssets };
+  }
+
+  // ---------- Persistence Helpers ----------
+  const isDone = p => Boolean(p && (p.done || p.status));
+
+  function setProgressStatus(progressId, meta, nextStatus, nextDone) {
+    if (!state.db) return;
+    if (!state.loaded.has('progress')) { updateItemHint(progressId, 'Đang tải dữ liệu, thử lại sau giây lát', true); return; }
+    const prev = state.progress.get(progressId);
+    const dirty = dirtyItemNotes.get(progressId);
+    const noteText = dirty ? dirty.value : (prev?.note || '');
+    const payload = {
+      date: meta.date,
+      subject: meta.subject,
+      item: meta.item,
+      status: nextStatus,
+      done: nextDone === undefined ? Boolean(nextStatus || prev?.done) : nextDone,
+      note: noteText,
+      updatedAt: Date.now()
+    };
+    // Optimistic local state update for snappy UI
+    state.progress.set(progressId, payload);
+    updateItemRowInPlace(progressId);
+    renderMistakeBadge();
+    renderDayProgress();
+    renderDateStrip(false);
+    if (state.tab === 'plan') renderPlan();
+    if (state.tab === 'mistakes') renderMistakes();
+    if (state.tab === 'progress') renderProgress();
+
+    const docPath = `progress/${progressId}`;
+    enqueueDocWrite(docPath, () => state.db.doc(docPath).set(payload)).catch(err => {
+      updateItemHint(progressId, `Lỗi lưu: ${err?.message || 'không rõ'}`, true);
+    });
+  }
+
+  function scheduleItemNoteSave(progressId, meta, value) {
+    if (!state.db) return;
+    if (!state.loaded.has('progress')) { updateItemHint(progressId, 'Đang tải dữ liệu, gõ lại sau giây lát', true); return; }
+    const existing = dirtyItemNotes.get(progressId);
+    if (existing) clearTimeout(existing.timer);
+    updateItemHint(progressId, 'Chờ lưu...', false);
+
+    const timer = setTimeout(() => {
+      const latest = dirtyItemNotes.get(progressId);
+      const text = latest ? latest.value : value;
+      updateItemHint(progressId, 'Đang lưu...', false);
+      const cur = state.progress.get(progressId);
+      const payload = {
+        date: meta.date,
+        subject: meta.subject,
+        item: meta.item,
+        status: cur?.status || '',
+        done: isDone(cur),
+        note: text,
+        updatedAt: Date.now()
+      };
+      state.progress.set(progressId, payload);
+      const docPath = `progress/${progressId}`;
+      enqueueDocWrite(docPath, () => state.db.doc(docPath).set(payload))
+        .then(() => {
+          const check = dirtyItemNotes.get(progressId);
+          if (check && check.value === text) dirtyItemNotes.delete(progressId);
+          updateItemHint(progressId, 'Đã lưu', false);
+        })
+        .catch(err => {
+          updateItemHint(progressId, `Lỗi: ${err?.message || 'không lưu được'}`, true);
+        });
+    }, NOTE_DEBOUNCE_MS);
+
+    dirtyItemNotes.set(progressId, { timer, value });
+  }
+
+  function scheduleDailyNoteSave(dateStr, value) {
+    if (!state.db) return;
+    const existing = dirtyDailyNotes.get(dateStr);
+    if (existing) clearTimeout(existing.timer);
+    if (dateStr === state.date) {
+      dom.dailyNoteStatus.textContent = 'Chờ lưu...';
+      dom.dailyNoteStatus.className = 'save-hint';
+    }
+
+    const timer = setTimeout(() => {
+      const latest = dirtyDailyNotes.get(dateStr);
+      const text = latest ? latest.value : value;
+      if (dateStr === state.date) {
+        dom.dailyNoteStatus.textContent = 'Đang lưu...';
+        dom.dailyNoteStatus.className = 'save-hint';
+      }
+      const payload = { text, updatedAt: Date.now() };
+      state.notes.set(dateStr, payload);
+      const docPath = `notes/${dateStr}`;
+      enqueueDocWrite(docPath, () => state.db.doc(docPath).set(payload))
+        .then(() => {
+          const check = dirtyDailyNotes.get(dateStr);
+          if (check && check.value === text) dirtyDailyNotes.delete(dateStr);
+          if (dateStr === state.date) {
+            dom.dailyNoteStatus.textContent = 'Đã lưu';
+            dom.dailyNoteStatus.className = 'save-hint';
+          }
+        })
+        .catch(err => {
+          if (dateStr === state.date) {
+            dom.dailyNoteStatus.textContent = `Lỗi lưu: ${err?.message || ''}`;
+            dom.dailyNoteStatus.className = 'save-hint error';
+          }
+        });
+    }, NOTE_DEBOUNCE_MS);
+
+    dirtyDailyNotes.set(dateStr, { timer, value });
+  }
+
+  // ---------- In-place DOM Registry for Today Tasks ----------
+  const itemRowRegistry = new Map(); // progressId -> { row, buttons: Map, input, hint }
+
+  function updateItemHint(progressId, text, isErr) {
+    const entry = itemRowRegistry.get(progressId);
+    if (!entry) return;
+    entry.hint.textContent = text;
+    entry.hint.className = isErr ? 'save-hint error' : 'save-hint';
+  }
+
+  function updateItemRowInPlace(progressId) {
+    const entry = itemRowRegistry.get(progressId);
+    if (!entry) return;
+    const prog = state.progress.get(progressId);
+    const status = prog?.status || '';
+    for (const [st, btn] of entry.buttons.entries()) {
+      btn.setAttribute('aria-pressed', String(st === status));
+    }
+    entry.tick.checked = isDone(prog);
+    entry.row.classList.toggle('is-done', isDone(prog));
+    const isFocused = document.activeElement === entry.input;
+    const isDirty = dirtyItemNotes.has(progressId);
+    const remoteNote = prog?.note || '';
+    if (!isFocused && !isDirty) {
+      if (entry.input.value !== remoteNote) entry.input.value = remoteNote;
+    }
+    const effectiveNote = isDirty ? dirtyItemNotes.get(progressId).value : (isFocused ? entry.input.value : remoteNote);
+    const hasNote = Boolean(effectiveNote.trim());
+    entry.noteBtn.classList.toggle('has-note', hasNote);
+    if (isFocused || isDirty) {
+      entry.noteWrap.classList.remove('hidden');
+      entry.noteBtn.setAttribute('aria-expanded', 'true');
+    } else if (hasNote && !closedItemNotes.has(progressId)) {
+      entry.noteWrap.classList.remove('hidden');
+      entry.noteBtn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  function createItemRow(progressId, meta, extraId) {
+    const prog = state.progress.get(progressId);
+    const curStatus = prog?.status || '';
+    const dirty = dirtyItemNotes.get(progressId);
+    const curNote = dirty ? dirty.value : (prog?.note || '');
+    const hasNote = Boolean(curNote.trim());
+    const initiallyOpen = openItemNotes.has(progressId) || (!closedItemNotes.has(progressId) && hasNote);
+
+    const tick = el('input', { type: 'checkbox', className: 'tick' });
+    tick.checked = isDone(prog);
+    tick.addEventListener('change', () => toggleDone(progressId, meta, tick));
+    const nameWrap = el('label', { className: 'tick-label' }, tick,
+      el('span', { className: 'item-name', text: meta.item })
+    );
+
+    const buttons = new Map();
+    const statusDefs = [
+      { val: 'dung', label: 'Đúng' },
+      { val: 'sai', label: 'Sai' }
+    ];
+    const statusGroup = el('div', { className: 'status-group', role: 'group', 'aria-label': `Trạng thái bài ${meta.item}` });
+    for (const def of statusDefs) {
+      const btn = el('button', {
+        type: 'button',
+        className: 'st-btn',
+        dataset: { status: def.val },
+        'aria-pressed': String(curStatus === def.val),
+        text: def.label,
+        onClick: () => setProgressStatus(progressId, meta, state.progress.get(progressId)?.status === def.val ? '' : def.val)
+      });
+      buttons.set(def.val, btn);
+      statusGroup.appendChild(btn);
+    }
+
+    const noteInput = el('input', {
+      type: 'text',
+      className: 'item-note-input',
+      placeholder: 'Ghi chú ngắn...',
+      maxlength: '200',
+      'aria-label': `Ghi chú cho bài ${meta.item}`
+    });
+    noteInput.value = curNote;
+
+    const hint = el('span', { className: 'save-hint' });
+    const noteWrap = el('div', { className: initiallyOpen ? 'item-note-wrap' : 'item-note-wrap hidden' }, noteInput, hint);
+
+    const noteBtn = el('button', {
+      type: 'button',
+      className: hasNote ? 'note-toggle-btn has-note' : 'note-toggle-btn',
+      'aria-label': `Ghi chú bài ${meta.item}`,
+      'aria-expanded': String(initiallyOpen),
+      onClick: () => {
+        const nowOpen = noteWrap.classList.contains('hidden');
+        if (nowOpen) {
+          openItemNotes.add(progressId);
+          closedItemNotes.delete(progressId);
+          noteWrap.classList.remove('hidden');
+          noteBtn.setAttribute('aria-expanded', 'true');
+          noteInput.focus();
+        } else {
+          openItemNotes.delete(progressId);
+          closedItemNotes.add(progressId);
+          noteWrap.classList.add('hidden');
+          noteBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    }, createNoteIcon());
+
+    noteInput.addEventListener('input', () => {
+      openItemNotes.add(progressId);
+      closedItemNotes.delete(progressId);
+      noteBtn.classList.toggle('has-note', Boolean(noteInput.value.trim()));
+      scheduleItemNoteSave(progressId, meta, noteInput.value);
+    });
+
+    const rowChildren = [
+      el('div', { className: 'item-top' }, nameWrap, statusGroup, noteBtn)
+    ];
+
+    if (extraId) {
+      const delBtn = el('button', {
+        type: 'button',
+        className: 'btn-ghost',
+        'aria-label': `Xoá bài ${meta.item}`,
+        text: 'Xoá',
+        onClick: async () => {
+          const ok = await askConfirm('Xoá bài ngoài kế hoạch?', `Xoá bài "${meta.item}" khỏi ngày ${meta.date}?`);
+          if (!ok || !state.db) return;
+          showInlineMsg(dom.extraMsg, '', 'ok');
+          const extraPath = `extra/${extraId}`;
+          await enqueueDocWrite(extraPath, () => state.db.doc(extraPath).delete()).catch(() => {});
+          if (state.progress.has(progressId)) {
+            const pPath = `progress/${progressId}`;
+            await enqueueDocWrite(pPath, () => state.db.doc(pPath).delete()).catch(() => {});
+          }
+        }
+      });
+      rowChildren.push(el('div', { className: 'extra-bar' },
+        el('span', { className: 'extra-chip', text: 'Ngoài kế hoạch' }),
+        delBtn
+      ));
+    }
+
+    rowChildren.push(noteWrap);
+    const row = el('div', { className: isDone(prog) ? 'item-row is-done' : 'item-row', dataset: { progressId } }, ...rowChildren);
+
+    itemRowRegistry.set(progressId, { row, tick, buttons, input: noteInput, hint, noteBtn, noteWrap });
+    return row;
+  }
+
+  // ---------- Renderers ----------
+  let lastScrolledStripDate = '';
+  function renderDateStrip(shouldScroll = false) {
+    const dates = [...state.days.keys()].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+    if (!dates.length) {
+      dom.dateStrip.classList.add('hidden');
+      dom.dateStrip.replaceChildren();
+      return;
+    }
+    dom.dateStrip.classList.remove('hidden');
+    const wkShort = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    const frag = document.createDocumentFragment();
+    let selectedBtn = null;
+    for (const d of dates) {
+      const dt = parseLocalDate(d);
+      const dd = String(dt.getDate()).padStart(2, '0');
+      const mm = String(dt.getMonth() + 1).padStart(2, '0');
+      const items = dayItems(d);
+      const allDone = items.length > 0 && items.every(i => isDone(state.progress.get(i.pid)));
+      const isSelected = d === state.date;
+      const btn = el('button', {
+        type: 'button',
+        role: 'option',
+        className: d === todayStr ? 'day-chip is-today' : 'day-chip',
+        'aria-selected': String(isSelected),
+        onClick: () => setDate(d)
+      },
+        el('span', { className: 'day-chip-wk', text: wkShort[dt.getDay()] }),
+        el('span', { className: 'day-chip-dm', text: `${dd}/${mm}` }),
+        allDone ? el('span', { className: 'day-chip-done', 'aria-label': 'Đã xong', text: '✓' }) : null
+      );
+      if (isSelected) selectedBtn = btn;
+      frag.appendChild(btn);
+    }
+    dom.dateStrip.replaceChildren(frag);
+    if (selectedBtn && (shouldScroll || lastScrolledStripDate !== state.date)) {
+      lastScrolledStripDate = state.date;
+      requestAnimationFrame(() => {
+        selectedBtn.scrollIntoView({ behavior: shouldScroll ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
+      });
+    }
+  }
+
+  function renderDateHeader() {
+    dom.datePicker.value = state.date;
+    dom.weekdayText.textContent = formatWeekdayVi(state.date);
+    const dayDoc = state.days.get(state.date);
+    dom.dayLabelText.textContent = dayDoc?.label ? dayDoc.label : 'Không có nhãn kế hoạch cho ngày này';
+    dom.btnJumpToday.classList.toggle('hidden', state.date === todayStr);
+    renderDateStrip(false);
+  }
+
+  function renderDailyNote() {
+    dom.dailyNoteInput.disabled = !state.db || !state.loaded.has('notes');
+    if (!state.loaded.has('notes')) return;
+    const isFocused = document.activeElement === dom.dailyNoteInput;
+    if (isFocused && dom.dailyNoteInput.dataset.boundDate === state.date) return;
+    if (dirtyDailyNotes.has(state.date)) {
+      dom.dailyNoteInput.value = dirtyDailyNotes.get(state.date).value;
+      dom.dailyNoteInput.dataset.boundDate = state.date;
+      return;
+    }
+    const noteDoc = state.notes.get(state.date);
+    const remoteText = noteDoc?.text || '';
+    if (dom.dailyNoteInput.dataset.boundDate !== state.date || dom.dailyNoteInput.value !== remoteText) {
+      dom.dailyNoteInput.value = remoteText;
+      dom.dailyNoteInput.dataset.boundDate = state.date;
+      dom.dailyNoteStatus.textContent = '';
+      dom.dailyNoteStatus.className = 'save-hint';
+    }
+  }
+
+  let lastTasksStructureKey = '';
+  function computeDayGroups(dateStr) {
+    const dayDoc = state.days.get(dateStr);
+    const plannedTasks = Array.isArray(dayDoc?.tasks) ? dayDoc.tasks : [];
+    const extrasForDay = [];
+    for (const [id, ex] of state.extra.entries()) {
+      if (ex.date === dateStr) extrasForDay.push({ id, ...ex });
+    }
+    extrasForDay.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+    const groups = [];
+    for (const subj of SUBJECTS) {
+      const tasks = plannedTasks.filter(t => t.subject === subj.id);
+      const extras = extrasForDay.filter(e => e.subject === subj.id);
+      if (tasks.length || extras.length) {
+        groups.push({ subj, tasks, extras });
+      }
+    }
+    return groups;
+  }
+
+  function renderTodayTasks(forceRebuild = false) {
+    const groups = computeDayGroups(state.date);
+    // Build structural key so progress-only updates never destroy DOM or focused inputs
+    const structParts = [state.date];
+    for (const g of groups) {
+      structParts.push(`S:${g.subj.id}`);
+      for (const t of g.tasks) {
+        const items = Array.isArray(t.items) ? t.items : [];
+        structParts.push(`T:${t.id}:${t.title}:${items.join('|')}`);
+      }
+      for (const ex of g.extras) {
+        structParts.push(`E:${ex.id}:${ex.item}`);
+      }
+    }
+    const structKey = structParts.join(';;');
+
+    if (!forceRebuild && structKey === lastTasksStructureKey) {
+      for (const pid of itemRowRegistry.keys()) {
+        updateItemRowInPlace(pid);
+      }
+      return;
+    }
+    lastTasksStructureKey = structKey;
+
+    // Preserve any focused input's progressId and selection if structure changes (e.g., adding extra)
+    const activeEl = document.activeElement;
+    const focusedPid = activeEl?.classList?.contains('item-note-input')
+      ? activeEl.closest('.item-row')?.dataset?.progressId
+      : null;
+    const prevNodes = new Map(itemRowRegistry);
+    itemRowRegistry.clear();
+
+    const frag = document.createDocumentFragment();
+    if (!groups.length) {
+      const emptyMsg = state.loaded.has('days')
+        ? 'Chưa có bài ôn tập nào cho ngày này. Bạn có thể chọn ngày khác hoặc thêm bài ngoài kế hoạch bên dưới.'
+        : 'Đang tải danh sách bài tập...';
+      frag.appendChild(el('div', { className: 'card empty-box', text: emptyMsg }));
+    } else {
+      for (const g of groups) {
+        const card = el('div', { className: 'card subject-card', dataset: { subject: g.subj.id } });
+        const totalInSubj = g.tasks.reduce((acc, t) => acc + (Array.isArray(t.items) ? t.items.length : 0), 0) + g.extras.length;
+        card.appendChild(
+          el('div', { className: 'card-head' },
+            el('span', { className: `subj-tag subj-${g.subj.id}`, text: g.subj.name }),
+            el('span', { className: 'muted', text: `${totalInSubj} bài` })
+          )
+        );
+
+        for (const t of g.tasks) {
+          const block = el('div', { className: 'task-block' });
+          if (t.title) block.appendChild(el('h3', { className: 'task-title', text: t.title }));
+          const items = Array.isArray(t.items) ? t.items : [];
+          for (const itemName of items) {
+            const pid = makeProgressId(state.date, t.id || 'task', itemName);
+            const reused = prevNodes.get(pid);
+            if (reused) {
+              itemRowRegistry.set(pid, reused);
+              updateItemRowInPlace(pid);
+              block.appendChild(reused.row);
+            } else {
+              block.appendChild(createItemRow(pid, { date: state.date, subject: g.subj.id, item: String(itemName) }, null));
+            }
+          }
+          card.appendChild(block);
+        }
+
+        if (g.extras.length) {
+          const block = el('div', { className: 'task-block' });
+          block.appendChild(el('h3', { className: 'task-title', text: 'Bài thêm ngoài kế hoạch' }));
+          for (const ex of g.extras) {
+            const pid = makeProgressId(state.date, 'extra', ex.id);
+            const reused = prevNodes.get(pid);
+            if (reused) {
+              itemRowRegistry.set(pid, reused);
+              updateItemRowInPlace(pid);
+              block.appendChild(reused.row);
+            } else {
+              block.appendChild(createItemRow(pid, { date: state.date, subject: g.subj.id, item: String(ex.item || '') }, ex.id));
+            }
+          }
+          card.appendChild(block);
+        }
+
+        frag.appendChild(card);
+      }
+    }
+
+    dom.tasksContainer.replaceChildren(frag);
+    if (focusedPid && itemRowRegistry.has(focusedPid)) {
+      const inp = itemRowRegistry.get(focusedPid).input;
+      if (document.activeElement !== inp) inp.focus();
+    }
+  }
+
+  function renderFilesForDate() {
+    const list = [];
+    for (const [id, f] of state.files.entries()) {
+      if (f.date === state.date) list.push({ id, ...f });
+    }
+    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    dom.filesCountLabel.textContent = list.length ? `${list.length} tệp` : '';
+
+    const frag = document.createDocumentFragment();
+    if (!list.length) {
+      frag.appendChild(el('div', { className: 'muted', text: 'Chưa có tệp nào cho ngày này.' }));
+    } else {
+      for (const f of list) {
+        const subj = SUBJECT_MAP[f.subject];
+        const href = window.localAssetUrl(f.assetId || '');
+        const link = el('a', {
+          className: 'file-link',
+          href,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          text: f.name || f.assetId || 'Tệp không tên'
+        });
+
+        if (f.contentType === 'application/pdf') {
+          link.addEventListener('click', e => { e.preventDefault(); openViewer(f.assetId, f.name, f.contentType); });
+        }
+
+        const meta = el('div', { className: 'file-meta' });
+        if (subj) meta.appendChild(el('span', { className: `subj-tag subj-${subj.id}`, text: subj.short }));
+        if (f.size) meta.appendChild(el('span', { text: formatBytes(f.size) }));
+
+        const info = el('div', { className: 'file-info' }, link, meta);
+        if (f.note) info.appendChild(el('div', { className: 'file-note', text: f.note }));
+
+        const delBtn = el('button', {
+          type: 'button',
+          className: 'btn-ghost',
+          text: 'Xoá',
+          onClick: async () => {
+            const ok = await askConfirm('Xoá tệp bài tập?', `Bạn muốn xoá "${f.name || 'tệp này'}"? Thao tác không thể hoàn tác.`);
+            if (!ok || !state.db) return;
+            try {
+              if (state.assets && f.assetId) {
+                await state.assets.delete(f.assetId).catch(() => {});
+              }
+              const docPath = `files/${f.id}`;
+              await enqueueDocWrite(docPath, () => state.db.doc(docPath).delete());
+            } catch (err) {
+              showInlineMsg(dom.uploadMsg, `Không xoá được tệp: ${err?.message || 'lỗi không rõ'}`, 'error');
+            }
+          }
+        });
+
+        if (String(f.contentType || '').startsWith('image/')) {
+          info.appendChild(el('img', { className: 'file-thumb', src: href, alt: f.name || 'Ảnh bài làm', loading: 'lazy' }));
+        }
+
+        frag.appendChild(el('div', { className: 'file-item' }, info, delBtn));
+      }
+    }
+    dom.filesList.replaceChildren(frag);
+  }
+
+  function getMistakes() {
+    const arr = [];
+    for (const [id, p] of state.progress.entries()) {
+      if (p.status === 'sai') arr.push({ id, ...p });
+    }
+    arr.sort((a, b) => {
+      if ((b.date || '') !== (a.date || '')) return (b.date || '').localeCompare(a.date || '');
+      return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+    return arr;
+  }
+
+  function renderMistakeBadge() {
+    const count = getMistakes().length;
+    dom.mistakeBadge.textContent = String(count);
+    dom.mistakeBadge.classList.toggle('hidden', count === 0);
+  }
+
+  function renderMistakes() {
+    const all = getMistakes();
+    const counts = { all: all.length, mach: 0, dstt: 0, hoa: 0 };
+    for (const m of all) {
+      if (counts[m.subject] !== undefined) counts[m.subject]++;
+    }
+
+    const filterFrag = document.createDocumentFragment();
+    const filterDefs = [{ id: 'all', label: 'Tất cả' }, ...SUBJECTS.map(s => ({ id: s.id, label: s.short }))];
+    for (const fd of filterDefs) {
+      filterFrag.appendChild(el('button', {
+        type: 'button',
+        className: 'chip-btn',
+        'aria-pressed': String(state.mistakeFilter === fd.id),
+        text: `${fd.label} (${counts[fd.id] || 0})`,
+        onClick: () => {
+          state.mistakeFilter = fd.id;
+          renderMistakes();
+        }
+      }));
+    }
+    dom.mistakeFilters.replaceChildren(filterFrag);
+
+    const filtered = state.mistakeFilter === 'all'
+      ? all
+      : all.filter(m => m.subject === state.mistakeFilter);
+
+    const listFrag = document.createDocumentFragment();
+    if (!filtered.length) {
+      const msg = all.length === 0
+        ? 'Chưa có bài nào đánh dấu sai. Cứ giữ vững phong độ!'
+        : 'Không có bài sai nào ở môn này.';
+      listFrag.appendChild(el('div', { className: 'card empty-box', text: msg }));
+    } else {
+      for (const m of filtered) {
+        const subj = SUBJECT_MAP[m.subject];
+        const top = el('div', { className: 'mistake-top' },
+          el('div', { style: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;' },
+            subj ? el('span', { className: `subj-tag subj-${subj.id}`, text: subj.short }) : null,
+            el('span', { className: 'item-name', text: m.item || m.id })
+          ),
+          el('span', { className: 'muted', text: m.date || '' })
+        );
+
+        const card = el('div', { className: 'card mistake-card' }, top);
+        if (m.note) {
+          card.appendChild(el('div', { className: 'file-note', text: m.note }));
+        }
+        const actions = el('div', { className: 'mistake-actions' },
+          el('button', {
+            type: 'button',
+            className: 'mini-btn',
+            text: 'Đánh dấu Đúng',
+            onClick: () => setProgressStatus(m.id, { date: m.date, subject: m.subject, item: m.item }, 'dung')
+          }),
+          el('button', {
+            type: 'button',
+            className: 'mini-btn',
+            text: 'Bỏ đánh dấu',
+            onClick: () => setProgressStatus(m.id, { date: m.date, subject: m.subject, item: m.item }, '')
+          }),
+          m.date ? el('button', {
+            type: 'button',
+            className: 'mini-btn btn-ghost',
+            text: 'Mở ngày này',
+            onClick: () => {
+              setDate(m.date);
+              switchTab('today');
+            }
+          }) : null
+        );
+        card.appendChild(actions);
+        listFrag.appendChild(card);
+      }
+    }
+    dom.mistakesList.replaceChildren(listFrag);
+  }
+
+  function renderCountdowns() {
+    const now = Date.now();
+    const sorted = [...SUBJECTS].sort((a, b) => {
+      const da = new Date(...a.exam).getTime();
+      const db = new Date(...b.exam).getTime();
+      return da - db;
+    });
+    const frag = document.createDocumentFragment();
+    for (const s of sorted) {
+      const target = new Date(...s.exam);
+      const diffMs = target.getTime() - now;
+      let remainText;
+      if (diffMs <= 0) {
+        remainText = 'Đã qua giờ thi';
+      } else {
+        const totalHours = Math.floor(diffMs / 3600000);
+        const days = Math.floor(totalHours / 24);
+        const hours = totalHours % 24;
+        const mins = Math.floor((diffMs % 3600000) / 60000);
+        remainText = days > 0 ? `Còn ${days} ngày ${hours} giờ` : `Còn ${hours} giờ ${mins} phút`;
+      }
+      const dd = String(target.getDate()).padStart(2, '0');
+      const mm = String(target.getMonth() + 1).padStart(2, '0');
+      const hh = String(target.getHours()).padStart(2, '0');
+      const mi = String(target.getMinutes()).padStart(2, '0');
+      frag.appendChild(el('div', { className: 'exam-box' },
+        el('span', { className: `subj-tag subj-${s.id}`, text: s.name }),
+        el('div', { className: 'exam-remain', text: remainText }),
+        el('div', { className: 'exam-date', text: `${dd}/${mm}/${target.getFullYear()} · ${hh}:${mi}` })
+      ));
+    }
+    dom.countdownGrid.replaceChildren(frag);
+  }
+
+  function renderProgress() {
+    renderCountdowns();
+    const setsBySubj = Object.fromEntries(SUBJECTS.map(s => [s.id, new Set()]));
+
+    for (const [dateStr, dayDoc] of state.days.entries()) {
+      const tasks = Array.isArray(dayDoc?.tasks) ? dayDoc.tasks : [];
+      for (const t of tasks) {
+        if (!setsBySubj[t.subject]) continue;
+        const items = Array.isArray(t.items) ? t.items : [];
+        for (const itemName of items) {
+          setsBySubj[t.subject].add(makeProgressId(dateStr, t.id || 'task', itemName));
+        }
+      }
+    }
+    for (const [exId, ex] of state.extra.entries()) {
+      if (setsBySubj[ex.subject] && ex.date) {
+        setsBySubj[ex.subject].add(makeProgressId(ex.date, 'extra', exId));
+      }
+    }
+    for (const [pid, p] of state.progress.entries()) {
+      if (setsBySubj[p.subject]) setsBySubj[p.subject].add(pid);
+    }
+
+    const frag = document.createDocumentFragment();
+    let anyItems = false;
+    for (const s of SUBJECTS) {
+      const ids = setsBySubj[s.id];
+      const total = ids.size;
+      if (total > 0) anyItems = true;
+      let done = 0;
+      let correct = 0;
+      let marked = 0;
+      for (const pid of ids) {
+        const st = state.progress.get(pid)?.status;
+        if (isDone(state.progress.get(pid))) done++;
+        if (st) marked++;
+        if (st === 'dung') correct++;
+      }
+      const donePct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const accPct = marked > 0 ? Math.round((correct / marked) * 100) : 0;
+
+      const doneBar = el('div', { className: `bar-fill ${s.id}` });
+      doneBar.style.width = `${donePct}%`;
+      const accBar = el('div', { className: 'bar-fill ok' });
+      accBar.style.width = `${accPct}%`;
+
+      frag.appendChild(el('div', { className: 'prog-block' },
+        el('div', { className: 'card-head', style: 'margin-bottom:6px;' },
+          el('span', { className: `subj-tag subj-${s.id}`, text: s.name }),
+          el('span', { className: 'muted', text: `${total} bài` })
+        ),
+        el('div', { className: 'prog-label-row' },
+          el('span', { text: `Đã làm: ${done}/${total}` }),
+          el('strong', { text: `${donePct}%` })
+        ),
+        el('div', { className: 'bar-track' }, doneBar),
+        el('div', { className: 'prog-label-row' },
+          el('span', { text: `Đúng (trên số đã chấm): ${correct}/${marked}` }),
+          el('strong', { text: `${accPct}%` })
+        ),
+        el('div', { className: 'bar-track' }, accBar)
+      ));
+    }
+
+    if (!anyItems && state.loaded.has('days')) {
+      frag.appendChild(el('div', { className: 'muted', style: 'margin-top:8px;', text: 'Chưa có bài tập nào trong dữ liệu để tính tiến độ.' }));
+    }
+    dom.progressBars.replaceChildren(frag);
+  }
+
+  // ---------- Tick, materials, plan ----------
+  function toggleDone(pid, meta, input) {
+    if (!state.db || !state.loaded.has('progress')) { input.checked = !input.checked; return; }
+    const cur = state.progress.get(pid);
+    setProgressStatus(pid, meta, input.checked ? (cur?.status || '') : '', input.checked);
+  }
+
+  function dayItems(dateStr) {
+    const out = [];
+    for (const g of computeDayGroups(dateStr)) {
+      for (const t of g.tasks) for (const it of (Array.isArray(t.items) ? t.items : [])) {
+        out.push({ pid: makeProgressId(dateStr, t.id || 'task', it), subject: g.subj.id, title: t.title || '', item: String(it) });
+      }
+      for (const ex of g.extras) {
+        out.push({ pid: makeProgressId(dateStr, 'extra', ex.id), subject: g.subj.id, title: 'Bài thêm', item: String(ex.item || '') });
+      }
+    }
+    return out;
+  }
+  function doneText(dateStr) {
+    const items = dayItems(dateStr);
+    if (!items.length) return '';
+    return `${items.filter(i => isDone(state.progress.get(i.pid))).length}/${items.length} đã làm`;
+  }
+  function renderDayProgress() {
+    document.getElementById('day-progress').textContent = doneText(state.date);
+  }
+
+  const KINDS = { bai: 'Bài tập', de: 'Đề thi', giai: 'Đáp án', lythuyet: 'Lý thuyết' };
+  const KIND_ORDER = Object.keys(KINDS);
+  function sortedMaterials(filterFn) {
+    return [...state.materials.entries()].map(([id, m]) => ({ id, ...m })).filter(filterFn).sort((a, b) =>
+      SUBJECTS.findIndex(s => s.id === a.subject) - SUBJECTS.findIndex(s => s.id === b.subject)
+      || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind)
+      || (a.order || 0) - (b.order || 0)
+      || String(a.title).localeCompare(String(b.title), 'vi', { numeric: true }));
+  }
+  function materialRow(m) {
+    const subj = SUBJECT_MAP[m.subject];
+    const meta = [KINDS[m.kind], m.pages ? `${m.pages} trang` : '', m.note].filter(Boolean).join(' · ');
+    return el('button', { type: 'button', className: 'doc-row', onClick: () => openViewer(m.assetId, m.title, 'application/pdf') },
+      subj ? el('span', { className: `subj-tag subj-${subj.id}`, text: subj.short }) : null,
+      el('span', { className: 'doc-main' },
+        el('span', { className: 'doc-title', text: m.title || 'Tài liệu' }),
+        el('span', { className: 'doc-meta', text: meta })),
+      el('span', { className: 'doc-open', text: 'Mở' }));
+  }
+  const forDate = d => sortedMaterials(m => Array.isArray(m.dates) && m.dates.includes(d));
+
+  function renderDayDocs() {
+    const rows = forDate(state.date).map(materialRow);
+    document.getElementById('day-docs').replaceChildren(...(rows.length ? rows
+      : [el('div', { className: 'muted', text: state.loaded.has('materials') ? 'Ngày này chưa có file.' : 'Đang tải...' })]));
+    renderDayProgress();
+  }
+
+  let docsKey = '';
+  function renderDocs() {
+    const key = state.docFilter + JSON.stringify([...state.materials]);
+    if (key === docsKey) return;
+    docsKey = key;
+    const all = sortedMaterials(() => true);
+    document.getElementById('doc-filters').replaceChildren(...[{ id: 'all', label: 'Tất cả' }, ...SUBJECTS.map(s => ({ id: s.id, label: s.short }))].map(f =>
+      el('button', {
+        type: 'button', className: 'chip-btn', 'aria-pressed': String(state.docFilter === f.id),
+        text: `${f.label} (${f.id === 'all' ? all.length : all.filter(m => m.subject === f.id).length})`,
+        onClick: () => { state.docFilter = f.id; renderDocs(); }
+      })));
+    const nodes = [];
+    for (const s of SUBJECTS) {
+      if (state.docFilter !== 'all' && state.docFilter !== s.id) continue;
+      const mine = all.filter(m => m.subject === s.id);
+      if (!mine.length) continue;
+      const card = el('div', { className: 'card' }, el('h2', { className: 'card-title', text: s.name }));
+      for (const k of KIND_ORDER) {
+        const part = mine.filter(m => m.kind === k);
+        if (!part.length) continue;
+        card.appendChild(el('h3', { className: 'lib-head', text: KINDS[k] }));
+        part.forEach(m => card.appendChild(materialRow(m)));
+      }
+      nodes.push(card);
+    }
+    if (!nodes.length) nodes.push(el('div', { className: 'card empty-box', text: state.loaded.has('materials') ? 'Chưa có tài liệu nào.' : 'Đang tải tài liệu...' }));
+    document.getElementById('docs-list').replaceChildren(...nodes);
+  }
+
+  let planKey = '';
+  const planRows = new Map();
+  const planCounts = new Map();
+  const planOpen = new Map();
+  function renderPlan() {
+    const dates = [...new Set([...state.days.keys(), ...[...state.extra.values()].map(e => e.date)])].filter(Boolean).sort();
+    const key = JSON.stringify([[...state.days], [...state.extra], [...state.materials]]);
+    if (key !== planKey) {
+      planKey = key;
+      planRows.clear();
+      planCounts.clear();
+      const nodes = dates.map(d => {
+        const count = el('span', { className: 'day-progress' });
+        planCounts.set(d, count);
+        const body = el('div', { className: 'plan-body' });
+        const groups = new Map();
+        for (const it of dayItems(d)) {
+          const k = it.subject + '|' + it.title;
+          if (!groups.has(k)) groups.set(k, []);
+          groups.get(k).push(it);
+        }
+        for (const list of groups.values()) {
+          const subj = SUBJECT_MAP[list[0].subject];
+          const box = el('div', { className: 'plan-group' }, el('div', { className: 'plan-group-head' },
+            el('span', { className: `subj-tag subj-${subj.id}`, text: subj.short }), el('span', { text: list[0].title })));
+          for (const it of list) {
+            const meta = { date: d, subject: it.subject, item: it.item };
+            const tick = el('input', { type: 'checkbox', className: 'tick' });
+            tick.addEventListener('change', () => toggleDone(it.pid, meta, tick));
+            const mark = el('span', { className: 'plan-mark' });
+            const row = el('div', { className: 'plan-row' }, el('label', { className: 'tick-label' }, tick, el('span', { className: 'item-name', text: it.item })), mark);
+            planRows.set(it.pid, { row, tick, mark });
+            box.appendChild(row);
+          }
+          body.appendChild(box);
+        }
+        const docs = forDate(d);
+        if (docs.length) {
+          body.appendChild(el('h3', { className: 'lib-head', text: 'File cần làm' }));
+          docs.forEach(m => body.appendChild(materialRow(m)));
+        }
+        if (!body.childNodes.length) body.appendChild(el('div', { className: 'muted', text: 'Không có bài.' }));
+        const det = el('details', { className: d === todayStr ? 'card plan-day is-today' : 'card plan-day' },
+          el('summary', null, el('div', { className: 'plan-head' },
+            el('div', { className: 'plan-date', text: formatWeekdayVi(d) + (d === todayStr ? ' (hôm nay)' : '') }),
+            el('div', { className: 'plan-label', text: state.days.get(d)?.label || '' })), count), body);
+        det.open = planOpen.has(d) ? planOpen.get(d) : d === todayStr;
+        det.addEventListener('toggle', () => planOpen.set(d, det.open));
+        return det;
+      });
+      if (!nodes.length) nodes.push(el('div', { className: 'card empty-box', text: state.loaded.has('days') ? 'Chưa có lịch ôn.' : 'Đang tải lịch...' }));
+      document.getElementById('plan-list').replaceChildren(...nodes);
+    }
+    for (const [pid, r] of planRows) {
+      const p = state.progress.get(pid);
+      r.tick.checked = isDone(p);
+      r.row.classList.toggle('is-done', isDone(p));
+      r.mark.className = `plan-mark ${p?.status || ''}`;
+      r.mark.textContent = p?.status === 'dung' ? 'Đúng' : p?.status === 'sai' ? 'Sai' : '';
+    }
+    for (const [d, node] of planCounts) node.textContent = doneText(d);
+  }
+
+  // ---------- File viewer ----------
+  const viewer = {
+    dlg: document.getElementById('viewer'),
+    pages: document.getElementById('viewer-pages'),
+    inner: document.getElementById('viewer-pages-inner'),
+    status: document.getElementById('viewer-status'),
+    link: document.getElementById('viewer-link'),
+    zoom: 1, run: 0, pdf: null, sizes: [], io: null
+  };
+  function updateViewerStatus() {
+    if (!viewer.pdf) return;
+    const pct = Math.round(viewer.zoom * 100);
+    viewer.status.textContent = pct === 100 ? `${viewer.pdf.numPages} trang` : `${viewer.pdf.numPages} trang · ${pct}%`;
+  }
+  async function openViewer(assetId, title, type) {
+    const run = ++viewer.run;
+    const url = window.localAssetUrl(assetId || '');
+    document.getElementById('viewer-title').textContent = title || 'Tài liệu';
+    viewer.link.href = url;
+    viewer.inner.replaceChildren();
+    viewer.inner.style.transform = '';
+    viewer.zoom = 1;
+    viewer.pdf = null;
+    viewer.status.textContent = 'Đang mở...';
+    if (!viewer.dlg.open) viewer.dlg.showModal();
+    try {
+      if (!window.pdfjsLib) throw new Error('chưa tải được trình đọc PDF');
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('pdf.worker.min.js', document.baseURI).href;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`mã ${res.status}`);
+      const data = await res.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data, isEvalSupported: false }).promise;
+      if (run !== viewer.run) { pdf.destroy(); return; }
+      const sizes = [];
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const v = (await pdf.getPage(i)).getViewport({ scale: 1 });
+        if (run !== viewer.run) { pdf.destroy(); return; }
+        sizes.push([v.width, v.height]);
+      }
+      viewer.pdf = pdf;
+      viewer.sizes = sizes;
+      updateViewerStatus();
+      layoutPages();
+    } catch (err) {
+      if (run === viewer.run) viewer.status.textContent = `Không mở được ở đây (${err?.message || 'lỗi không rõ'}). Thử "Mở tab mới".`;
+    }
+  }
+  function layoutPages() {
+    const pdf = viewer.pdf;
+    if (!pdf) return;
+    viewer.io?.disconnect();
+    viewer.inner.style.transform = '';
+    const base = Math.min(viewer.pages.clientWidth - 18, 900);
+    const ratio = viewer.pages.scrollHeight ? viewer.pages.scrollTop / viewer.pages.scrollHeight : 0;
+    const boxes = viewer.sizes.map(([w, h], i) => {
+      const width = Math.round(base * viewer.zoom);
+      const box = el('div', { className: 'pdf-page', dataset: { page: i + 1 }, role: 'img', 'aria-label': `Trang ${i + 1}` });
+      box.style.width = `${width}px`;
+      box.style.height = `${Math.round(width * h / w)}px`;
+      return box;
+    });
+    viewer.inner.replaceChildren(...boxes);
+    viewer.pages.scrollTop = ratio * viewer.pages.scrollHeight;
+    updateViewerStatus();
+    viewer.io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        const box = e.target;
+        if (e.isIntersecting && !box.dataset.state) drawPage(pdf, box);
+        else if (!e.isIntersecting && box.dataset.state === 'drawn') { box.replaceChildren(); delete box.dataset.state; }
+      }
+    }, { root: viewer.pages, rootMargin: '1200px 0px' });
+    boxes.forEach(b => viewer.io.observe(b));
+  }
+  async function drawPage(pdf, box) {
+    box.dataset.state = 'drawing';
+    try {
+      const page = await pdf.getPage(Number(box.dataset.page));
+      const cssW = box.clientWidth;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5, 2600 / cssW);
+      const vp = page.getViewport({ scale: cssW * dpr / page.getViewport({ scale: 1 }).width });
+      const canvas = el('canvas', { width: Math.floor(vp.width), height: Math.floor(vp.height) });
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      box.replaceChildren(canvas);
+      box.dataset.state = 'drawn';
+    } catch { delete box.dataset.state; }
+  }
+  function setViewerZoom(nextZoom) {
+    const clamped = Math.round(Math.min(3, Math.max(1, nextZoom)) * 100) / 100;
+    if (Math.abs(clamped - viewer.zoom) > 0.01) {
+      viewer.zoom = clamped;
+      layoutPages();
+    }
+  }
+  function zoomBy(step) {
+    setViewerZoom(viewer.zoom + step);
+  }
+
+  // Pinch-to-zoom (1x..3x, re-render only on release) + double-tap (1x <-> 2x)
+  const ptrs = new Map();
+  const pinch = { active: false, startDist: 0, startZoom: 1, targetZoom: 1 };
+  const tap = { downX: 0, downY: 0, moved: false, lastTime: 0, lastX: 0, lastY: 0 };
+  function ptrDist() {
+    const arr = [...ptrs.values()];
+    if (arr.length < 2) return 0;
+    return Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+  }
+  viewer.pages.addEventListener('pointerdown', e => {
+    if (!viewer.pdf) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 1) {
+      tap.downX = e.clientX;
+      tap.downY = e.clientY;
+      tap.moved = false;
+    } else if (ptrs.size === 2) {
+      pinch.active = true;
+      pinch.startDist = ptrDist() || 1;
+      pinch.startZoom = viewer.zoom;
+      pinch.targetZoom = viewer.zoom;
+      tap.lastTime = 0;
+    }
+  });
+  viewer.pages.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch.active && ptrs.size >= 2) {
+      const dist = ptrDist();
+      if (dist > 0 && pinch.startDist > 0) {
+        const next = Math.min(3, Math.max(1, pinch.startZoom * (dist / pinch.startDist)));
+        pinch.targetZoom = next;
+        viewer.inner.style.transform = `scale(${(next / pinch.startZoom).toFixed(4)})`;
+      }
+    } else if (ptrs.size === 1) {
+      if (Math.hypot(e.clientX - tap.downX, e.clientY - tap.downY) > 15) tap.moved = true;
+    }
+  });
+  function onViewerPointerEnd(e) {
+    const hadPtr = ptrs.delete(e.pointerId);
+    if (!hadPtr) return;
+    if (pinch.active) {
+      if (ptrs.size < 2) {
+        pinch.active = false;
+        viewer.inner.style.transform = '';
+        if (viewer.pdf) setViewerZoom(pinch.targetZoom);
+      }
+      return;
+    }
+    if (e.type === 'pointerup' && !tap.moved && viewer.pdf) {
+      const now = Date.now();
+      if (now - tap.lastTime < 300 && Math.hypot(e.clientX - tap.lastX, e.clientY - tap.lastY) < 32) {
+        tap.lastTime = 0;
+        setViewerZoom(viewer.zoom > 1.1 ? 1 : 2);
+      } else {
+        tap.lastTime = now;
+        tap.lastX = e.clientX;
+        tap.lastY = e.clientY;
+      }
+    }
+  }
+  // Two fingers belong to the pinch: stop the browser from turning them into a scroll
+  for (const t of ['touchstart', 'touchmove']) {
+    viewer.pages.addEventListener(t, e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+  }
+  viewer.pages.addEventListener('pointerup', onViewerPointerEnd);
+  viewer.pages.addEventListener('pointercancel', onViewerPointerEnd);
+
+  document.getElementById('viewer-in').addEventListener('click', () => zoomBy(0.5));
+  document.getElementById('viewer-out').addEventListener('click', () => zoomBy(-0.5));
+  document.getElementById('viewer-close').addEventListener('click', () => viewer.dlg.close());
+  viewer.dlg.addEventListener('close', () => {
+    ptrs.clear();
+    pinch.active = false;
+    viewer.inner.style.transform = '';
+    viewer.run++;
+    viewer.io?.disconnect();
+    viewer.inner.replaceChildren();
+    viewer.pdf?.destroy();
+    viewer.pdf = null;
+  });
+  let viewerW = window.innerWidth;
+  window.addEventListener('resize', () => { if (viewer.dlg.open && window.innerWidth !== viewerW) layoutPages(); viewerW = window.innerWidth; });
+
+  function renderAllVisible() {
+    renderDateHeader();
+    renderMistakeBadge();
+    if (state.tab === 'today') {
+      renderDayDocs();
+      renderTodayTasks(false);
+      renderDailyNote();
+      renderFilesForDate();
+    } else if (state.tab === 'plan') {
+      renderPlan();
+    } else if (state.tab === 'docs') {
+      renderDocs();
+    } else if (state.tab === 'mistakes') {
+      renderMistakes();
+    } else if (state.tab === 'progress') {
+      renderProgress();
+    }
+  }
+
+  // ---------- Navigation & UI Events ----------
+  function switchTab(nextTab) {
+    if (nextTab !== state.tab) window.scrollTo(0, 0);
+    state.tab = nextTab;
+    const tabs = [
+      ['today', dom.tabToday, dom.panelToday],
+      ['plan', document.getElementById('tab-plan'), document.getElementById('panel-plan')],
+      ['docs', document.getElementById('tab-docs'), document.getElementById('panel-docs')],
+      ['mistakes', dom.tabMistakes, dom.panelMistakes],
+      ['progress', dom.tabProgress, dom.panelProgress]
+    ];
+    for (const [id, btn, panel] of tabs) {
+      const active = id === nextTab;
+      btn.setAttribute('aria-selected', String(active));
+      panel.classList.toggle('hidden', !active);
+    }
+    renderAllVisible();
+  }
+
+  function setDate(nextDate) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(nextDate)) return;
+    state.date = nextDate;
+    renderDateHeader();
+    renderDateStrip(true);
+    renderDayDocs();
+    renderTodayTasks(true);
+    renderDailyNote();
+    renderFilesForDate();
+    showInlineMsg(dom.extraMsg, '', 'ok');
+    showInlineMsg(dom.uploadMsg, '', 'ok');
+  }
+
+  dom.tabToday.addEventListener('click', () => switchTab('today'));
+  dom.tabMistakes.addEventListener('click', () => switchTab('mistakes'));
+  document.getElementById('tab-plan').addEventListener('click', () => switchTab('plan'));
+  document.getElementById('tab-docs').addEventListener('click', () => switchTab('docs'));
+  dom.tabProgress.addEventListener('click', () => switchTab('progress'));
+
+  dom.btnPrevDay.addEventListener('click', () => setDate(shiftDate(state.date, -1)));
+  dom.btnNextDay.addEventListener('click', () => setDate(shiftDate(state.date, 1)));
+  dom.btnJumpToday.addEventListener('click', () => setDate(todayStr));
+  dom.datePicker.addEventListener('change', () => {
+    if (dom.datePicker.value) setDate(dom.datePicker.value);
+  });
+
+  dom.dailyNoteInput.addEventListener('input', () => {
+    dom.dailyNoteInput.dataset.boundDate = state.date;
+    scheduleDailyNoteSave(state.date, dom.dailyNoteInput.value);
+  });
+
+  dom.extraForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!state.db) return;
+    const item = dom.extraItem.value.trim();
+    const subject = dom.extraSubject.value;
+    if (!item) return;
+    dom.extraSubmit.disabled = true;
+    showInlineMsg(dom.extraMsg, '', 'ok');
+    try {
+      await state.db.collection('extra').add({
+        date: state.date,
+        subject,
+        item,
+        createdAt: Date.now()
+      });
+      dom.extraItem.value = '';
+      showInlineMsg(dom.extraMsg, `Đã thêm "${item}".`, 'ok');
+    } catch (err) {
+      showInlineMsg(dom.extraMsg, `Không thêm được bài: ${err?.message || 'lỗi không rõ'}`, 'error');
+    } finally {
+      dom.extraSubmit.disabled = false;
+    }
+  });
+
+  function updateSelectedFilesUI() {
+    const files = Array.from(dom.fileInput.files || []);
+    if (!files.length) {
+      dom.fileSelectedInfo.textContent = '';
+      dom.fileSelectedInfo.classList.add('hidden');
+      return;
+    }
+    const names = files.map(f => f.name).join(', ');
+    dom.fileSelectedInfo.textContent = `Đã chọn ${files.length} tệp: ${names}`;
+    dom.fileSelectedInfo.classList.remove('hidden');
+  }
+  dom.fileInput.addEventListener('change', updateSelectedFilesUI);
+
+  dom.uploadForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!state.db || !state.assets) {
+      showInlineMsg(dom.uploadMsg, 'Chức năng tải tệp hiện không khả dụng.', 'error');
+      return;
+    }
+    const files = Array.from(dom.fileInput.files || []);
+    if (!files.length) {
+      showInlineMsg(dom.uploadMsg, 'Hãy chọn ít nhất 1 tệp trước khi tải lên.', 'error');
+      return;
+    }
+    for (const f of files) {
+      if (f.size > MAX_FILE_BYTES) {
+        showInlineMsg(dom.uploadMsg, `Tệp "${f.name}" vượt quá 32 MiB.`, 'error');
+        return;
+      }
+    }
+
+    const subject = dom.fileSubject.value;
+    const note = dom.fileNote.value.trim();
+    const uploadDate = state.date;
+    dom.uploadSubmit.disabled = true;
+    let uploadedCount = 0;
+
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      showInlineMsg(dom.uploadMsg, `Đang tải lên ${i + 1}/${files.length}: ${f.name}...`, 'ok');
+      try {
+        const res = await state.assets.upload(f);
+        await state.db.collection('files').add({
+          date: uploadDate,
+          subject,
+          assetId: res.id,
+          name: f.name,
+          contentType: res.contentType || f.type || '',
+          size: typeof res.sizeBytes === 'number' ? res.sizeBytes : f.size,
+          note,
+          createdAt: Date.now()
+        });
+        uploadedCount++;
+      } catch (err) {
+        showInlineMsg(dom.uploadMsg, `Lỗi tải "${f.name}": ${err?.message || 'không thể tải lên'}`, 'error');
+        dom.uploadSubmit.disabled = false;
+        return;
+      }
+    }
+
+    dom.fileInput.value = '';
+    dom.fileNote.value = '';
+    updateSelectedFilesUI();
+    showInlineMsg(dom.uploadMsg, `Đã tải lên ${uploadedCount} tệp.`, 'ok');
+    dom.uploadSubmit.disabled = false;
+  });
+
+  // ---------- Bootstrap & Single onSnapshot per Collection ----------
+  function updateSyncPill() {
+    if (state.isDemo) {
+      dom.syncStatus.textContent = 'Chế độ thử';
+      return;
+    }
+    if (!state.db) {
+      dom.syncStatus.textContent = 'Mất kết nối DB';
+      return;
+    }
+    if (state.loaded.size < COLLECTIONS.length) {
+      dom.syncStatus.textContent = `Đang tải (${state.loaded.size}/${COLLECTIONS.length})...`;
+      return;
+    }
+    dom.syncStatus.textContent = state.fromCache ? 'Đang dùng bản lưu tạm' : 'Lưu trên máy này';
+  }
+
+  function subscribeCollection(name, targetMap) {
+    state.db.collection(name).onSnapshot(
+      snap => {
+        targetMap.clear();
+        const docs = snap?.docs || [];
+        for (let i = 0; i < docs.length; i++) {
+          const doc = docs[i];
+          const raw = doc.data();
+          if (raw && typeof raw === 'object') {
+            targetMap.set(doc.id, cloneData(raw));
+          }
+        }
+        state.loaded.add(name);
+        state.fromCache = Boolean(snap?.metadata?.fromCache);
+        if (state.loaded.size >= COLLECTIONS.length) {
+          dom.timeoutBanner.classList.add('hidden');
+        }
+        updateSyncPill();
+        renderAllVisible();
+      },
+      err => {
+        dom.envErrorBanner.textContent = `Lỗi đồng bộ ${name}: ${err?.message || 'không rõ'}`;
+        dom.envErrorBanner.classList.remove('hidden');
+      }
+    );
+  }
+
+  async function init() {
+    renderDateHeader();
+    renderCountdowns();
+    setInterval(() => {
+      if (state.tab === 'progress') renderCountdowns();
+    }, 60000);
+
+    if (typeof window.claude === 'undefined') {
+      state.isDemo = true;
+      dom.demoBanner.classList.remove('hidden');
+      const demo = createDemoEnv();
+      state.db = demo.db;
+      state.assets = demo.assets;
+    } else {
+      try {
+        state.db = await window.claude.use('db');
+      } catch (err) {
+        state.db = null;
+        dom.envErrorBanner.textContent = `Không khởi tạo được db: ${err?.message || 'lỗi không rõ'}`;
+        dom.envErrorBanner.classList.remove('hidden');
+      }
+      try {
+        state.assets = await window.claude.use('assets');
+      } catch {
+        state.assets = null;
+      }
+    }
+
+    if (!state.assets) {
+      dom.uploadSubmit.disabled = true;
+      dom.fileInput.disabled = true;
+      showInlineMsg(dom.uploadMsg, 'Chức năng tải tệp không khả dụng trong môi trường này.', 'error');
+    }
+
+    if (!state.db) {
+      dom.extraSubmit.disabled = true;
+      dom.dailyNoteInput.disabled = true;
+      if (dom.envErrorBanner.classList.contains('hidden')) {
+        dom.envErrorBanner.textContent = 'Không kết nối được cơ sở dữ liệu (db trả về null).';
+        dom.envErrorBanner.classList.remove('hidden');
+      }
+      updateSyncPill();
+      renderAllVisible();
+      return;
+    }
+
+    const loadTimer = setTimeout(() => {
+      if (state.loaded.size < COLLECTIONS.length) {
+        dom.timeoutBanner.classList.remove('hidden');
+      }
+    }, LOAD_TIMEOUT_MS);
+
+    subscribeCollection('days', state.days);
+    subscribeCollection('progress', state.progress);
+    subscribeCollection('extra', state.extra);
+    subscribeCollection('notes', state.notes);
+    subscribeCollection('files', state.files);
+    subscribeCollection('materials', state.materials);
+
+    // Clear timer once all loaded
+    const checkDone = setInterval(() => {
+      if (state.loaded.size >= COLLECTIONS.length) {
+        clearTimeout(loadTimer);
+        clearInterval(checkDone);
+      }
+    }, 500);
+
+    updateSyncPill();
+  }
+
+  init();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r)).then(()=>document.querySelectorAll('#extra-subject,#extra-item,#file-subject,#file-note').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)e.value=b})})</script>
+</body>
+</html>
