@@ -61,12 +61,24 @@
    ]
   },
   "2026-12-28": {
-   "label": "Mạch C2, hệ phương trình, Hoá từ gốc 1",
+   "label": "Mạch mức đề thi, hệ phương trình, liên kết hoá học",
    "tasks": [
+    {
+     "id": "de-mach",
+     "subject": "mach",
+     "title": "Làm trước: phiếu mức đề thi",
+     "items": [
+      "Đề 28/12 câu 1",
+      "Đề 28/12 câu 2",
+      "Đề 28/12 câu 3",
+      "Đề 28/12 câu 4",
+      "Đề 28/12 câu 5"
+     ]
+    },
     {
      "id": "sang-mach",
      "subject": "mach",
-     "title": "Sáng: C2",
+     "title": "Bài cô cho (C2), làm sau phiếu",
      "items": [
       "2.37",
       "2.39",
@@ -98,6 +110,14 @@
       "Mục 5 Quy luật biến đổi",
       "Mục 6 Liên kết",
       "27 câu trắc nghiệm"
+     ]
+    },
+    {
+     "id": "phieu-hoa",
+     "subject": "hoa",
+     "title": "Phiếu Hoá 28/12",
+     "items": [
+      "20 câu trắc nghiệm (38 phút)"
      ]
     }
    ]
@@ -485,6 +505,32 @@
    "size": 62902,
    "pages": 7,
    "assetId": "hoa-tugoc-1.pdf"
+  },
+  "mach-2812": {
+   "title": "Mạch 28/12: 5 câu mức đề thi thật",
+   "subject": "mach",
+   "kind": "bai",
+   "dates": [
+    "2026-12-28"
+   ],
+   "note": "90 phút, lời giải ở cuối file",
+   "order": -1,
+   "size": 177488,
+   "pages": 3,
+   "assetId": "mach-2812.pdf"
+  },
+  "hoa-2812": {
+   "title": "Hoá 28/12: liên kết, ôn trộn chương 1",
+   "subject": "hoa",
+   "kind": "bai",
+   "dates": [
+    "2026-12-28"
+   ],
+   "note": "20 câu, 38 phút, có giải thích",
+   "order": 62,
+   "size": 56470,
+   "pages": 3,
+   "assetId": "hoa-2812.pdf"
   }
  }
 }
