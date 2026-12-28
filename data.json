@@ -90,6 +90,21 @@
      ]
     },
     {
+     "id": "phieu-dstt",
+     "subject": "dstt",
+     "title": "Phiếu ĐSTT 28/12",
+     "items": [
+      "Phiếu 28/12 câu 1",
+      "Phiếu 28/12 câu 2",
+      "Phiếu 28/12 câu 3",
+      "Phiếu 28/12 câu 4",
+      "Phiếu 28/12 câu 5",
+      "Phiếu 28/12 câu 6",
+      "Phiếu 28/12 câu 7",
+      "Phiếu 28/12 câu 8"
+     ]
+    },
+    {
      "id": "chieu-dstt",
      "subject": "dstt",
      "title": "Chiều",
@@ -531,6 +546,19 @@
    "size": 56470,
    "pages": 3,
    "assetId": "hoa-2812.pdf"
+  },
+  "dstt-2812": {
+   "title": "ĐSTT 28/12: hệ phương trình và hạng",
+   "subject": "dstt",
+   "kind": "bai",
+   "dates": [
+    "2026-12-28"
+   ],
+   "note": "8 câu tự luận, đáp án ở cuối file",
+   "order": 28,
+   "size": 305414,
+   "pages": 4,
+   "assetId": "dstt-2812.pdf"
   }
  }
 }
