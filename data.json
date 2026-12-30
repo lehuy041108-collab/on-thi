@@ -204,44 +204,71 @@
    ]
   },
   "2026-12-31": {
-   "label": "Trị riêng, dung dịch và điện hoá. Tối nghỉ",
+   "label": "Chéo hoá, Mạch C3, cân bằng và dung dịch. Tối nghỉ",
    "tasks": [
     {
      "id": "sang-dstt",
      "subject": "dstt",
-     "title": "Sáng",
+     "title": "08g00",
      "items": [
-      "Trị riêng, chéo hoá",
+      "Ánh xạ tuyến tính",
+      "Trị riêng, chéo hoá"
+     ]
+    },
+    {
+     "id": "sang-mach",
+     "subject": "mach",
+     "title": "10g00: C3",
+     "items": [
+      "3.84",
+      "3.87",
+      "3.88",
+      "3.90"
+     ]
+    },
+    {
+     "id": "chieu-hoa",
+     "subject": "hoa",
+     "title": "14g00",
+     "items": [
+      "Cân bằng hoá học",
+      "Dung dịch không điện ly"
+     ]
+    }
+   ]
+  },
+  "2027-01-01": {
+   "label": "Xong Hoá, dạng toàn phương, đề ĐSTT 01",
+   "tasks": [
+    {
+     "id": "sang-hoa",
+     "subject": "hoa",
+     "title": "08g30",
+     "items": [
+      "Dung dịch điện ly: pH, tích số tan"
+     ]
+    },
+    {
+     "id": "sang-dstt",
+     "subject": "dstt",
+     "title": "10g15",
+     "items": [
+      "Trực giao hoá Gram-Schmidt",
       "Dạng toàn phương"
      ]
     },
     {
      "id": "chieu-hoa",
      "subject": "hoa",
-     "title": "Chiều",
+     "title": "14g00",
      "items": [
-      "Dung dịch, pH",
-      "Điện hoá"
-     ]
-    }
-   ]
-  },
-  "2027-01-01": {
-   "label": "Ôn lại Hoá, Mạch quá độ",
-   "tasks": [
-    {
-     "id": "sang-hoa",
-     "subject": "hoa",
-     "title": "Sáng",
-     "items": [
-      "Làm lại câu sai chương 1–4",
-      "Thêm trắc nghiệm"
+      "Điện hoá học"
      ]
     },
     {
      "id": "chieu-mach",
      "subject": "mach",
-     "title": "Chiều: C6 quá độ",
+     "title": "16g00: C6 quá độ",
      "items": [
       "6.1",
       "6.4",
@@ -251,77 +278,87 @@
      ]
     },
     {
-     "id": "toi-hoa",
-     "subject": "hoa",
-     "title": "Tối",
+     "id": "toi-dstt",
+     "subject": "dstt",
+     "title": "19g00",
      "items": [
-      "Bài tập trộn các chương"
+      "Đề 01 bấm giờ",
+      "Sửa lỗi đề 01"
      ]
     }
    ]
   },
   "2027-01-02": {
-   "label": "Đề ĐSTT bấm giờ, Mạch C7",
+   "label": "Đề ĐSTT 02, đề Hoá 01, Mạch C7",
    "tasks": [
     {
      "id": "sang-dstt",
      "subject": "dstt",
-     "title": "Sáng",
+     "title": "08g00",
      "items": [
-      "Đề 1 bấm giờ",
-      "Sửa lỗi đề 1"
+      "Đề 02 bấm giờ",
+      "Sửa lỗi đề 02"
+     ]
+    },
+    {
+     "id": "sang-hoa",
+     "subject": "hoa",
+     "title": "10g30",
+     "items": [
+      "Ôn lại chương 1, 2, 3"
+     ]
+    },
+    {
+     "id": "chieu-hoa",
+     "subject": "hoa",
+     "title": "14g00",
+     "items": [
+      "Đề 01 bấm giờ",
+      "Sửa lỗi đề 01"
      ]
     },
     {
      "id": "chieu-mach",
      "subject": "mach",
-     "title": "Chiều: C7",
+     "title": "19g00: C7",
      "items": [
       "7.43",
       "7.45",
       "7.13",
       "7.14",
-      "7.16",
-      "7.19",
-      "7.21",
-      "7.22"
-     ]
-    },
-    {
-     "id": "toi-hoa",
-     "subject": "hoa",
-     "title": "Tối",
-     "items": [
-      "Tóm tắt lý thuyết và công thức"
+      "7.16"
      ]
     }
    ]
   },
   "2027-01-03": {
-   "label": "Đề ĐSTT số 2, ngủ trước 23h",
+   "label": "Đề ĐSTT 03, đề Hoá 02. Đi làm thì chỉ giữ buổi tối",
    "tasks": [
     {
      "id": "sang-dstt",
      "subject": "dstt",
-     "title": "Sáng",
+     "title": "08g00",
      "items": [
-      "Đề 2 bấm giờ"
+      "Đề 03 bấm giờ",
+      "Sửa lỗi đề 03"
      ]
     },
     {
-     "id": "chieu-dstt",
-     "subject": "dstt",
-     "title": "Chiều",
+     "id": "chieu-hoa",
+     "subject": "hoa",
+     "title": "14g00",
      "items": [
-      "Ôn lại câu sai"
+      "Đề 02 bấm giờ",
+      "Sửa lỗi đề 02"
      ]
     },
     {
      "id": "toi-dstt",
      "subject": "dstt",
-     "title": "Tối",
+     "title": "19g30, ngủ trước 23h",
      "items": [
-      "Tờ tóm tắt công thức"
+      "Tờ A4 công thức",
+      "Làm lại câu sai"
      ]
     }
    ]
@@ -332,18 +369,26 @@
     {
      "id": "sang-dstt",
      "subject": "dstt",
-     "title": "Sáng, trước khi thi",
+     "title": "08g30, trước khi thi",
      "items": [
       "Đọc lại công thức"
      ]
     },
     {
+     "id": "chieu-hoa",
+     "subject": "hoa",
+     "title": "16g30",
+     "items": [
+      "Đề 03 bấm giờ",
+      "Sửa lỗi đề 03"
+     ]
+    },
+    {
      "id": "toi-hoa",
      "subject": "hoa",
-     "title": "Tối",
+     "title": "19g30",
      "items": [
-      "Hoá: làm đề thử",
-      "Sửa lỗi đề thử"
+      "Câu sai và 2 chương yếu nhất"
      ]
     }
    ]
@@ -354,7 +399,7 @@
     {
      "id": "sang-hoa",
      "subject": "hoa",
-     "title": "Sáng, trước khi thi",
+     "title": "08g30, trước khi thi",
      "items": [
       "Ôn câu sai và công thức"
      ]
@@ -362,35 +407,52 @@
     {
      "id": "toi-mach",
      "subject": "mach",
-     "title": "Tối: C4 ba pha",
+     "title": "19g00: C4 ba pha",
      "items": [
       "4.3",
       "4.8",
       "4.24"
      ]
+    },
+    {
+     "id": "toi-mach-c5",
+     "subject": "mach",
+     "title": "20g45: C5",
+     "items": [
+      "5.31",
+      "5.38",
+      "5.39"
+     ]
     }
    ]
   },
   "2027-01-06": {
-   "label": "Mạch: quá độ, mạng 2 cửa, làm đề",
+   "label": "Mạch: C6, C7, đề thật bấm giờ",
    "tasks": [
     {
      "id": "sang-mach",
      "subject": "mach",
-     "title": "Sáng: C6 và C5",
+     "title": "08g00: C6",
      "items": [
       "6.31",
       "6.35",
-      "6.37",
-      "5.31",
-      "5.38",
-      "5.39"
+      "6.37"
+     ]
+    },
+    {
+     "id": "sang-mach-c7",
+     "subject": "mach",
+     "title": "09g45: C7",
+     "items": [
+      "7.19",
+      "7.21",
+      "7.22"
      ]
     },
     {
      "id": "chieu-mach",
      "subject": "mach",
-     "title": "Chiều",
+     "title": "14g00",
      "items": [
       "Đề HK1 2019-2020 (90 phút)",
       "Sửa lỗi đề"
@@ -399,16 +461,26 @@
     {
      "id": "toi-mach",
      "subject": "mach",
-     "title": "Tối",
+     "title": "19g30, ngủ trước 22g30",
      "items": [
-      "Tờ tóm tắt công thức"
+      "Viết lại công thức",
+      "Làm lại câu sai"
      ]
     }
    ]
   },
   "2027-01-07": {
    "label": "THI Mạch điện 09g45, phòng B304",
-   "tasks": []
+   "tasks": [
+    {
+     "id": "sang-mach",
+     "subject": "mach",
+     "title": "07g00, trước khi thi",
+     "items": [
+      "Đọc lại công thức"
+     ]
+    }
+   ]
   }
  },
  "materials": {
@@ -421,6 +493,7 @@
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
+    "2026-12-31",
     "2027-01-02",
     "2027-01-05",
     "2027-01-06"
@@ -513,7 +586,7 @@
    "kind": "bai",
    "dates": [
     "2026-12-28",
-    "2027-01-01"
+    "2027-01-02"
    ],
    "note": "27 câu trắc nghiệm có đáp án",
    "order": 61,
@@ -564,7 +637,9 @@
    "title": "Đề thử Đại số tuyến tính số 01",
    "subject": "dstt",
    "kind": "de",
-   "dates": [],
+   "dates": [
+    "2027-01-01"
+   ],
    "note": "90 phút, tự luận",
    "order": 101,
    "size": 38469,
@@ -575,7 +650,9 @@
    "title": "Đề thử Đại số tuyến tính số 02",
    "subject": "dstt",
    "kind": "de",
-   "dates": [],
+   "dates": [
+    "2027-01-02"
+   ],
    "note": "90 phút, tự luận",
    "order": 102,
    "size": 39933,
@@ -586,7 +663,9 @@
    "title": "Đề thử Đại số tuyến tính số 03",
    "subject": "dstt",
    "kind": "de",
-   "dates": [],
+   "dates": [
+    "2027-01-03"
+   ],
    "note": "90 phút, tự luận",
    "order": 103,
    "size": 39212,
@@ -674,7 +753,11 @@
    "title": "Lời giải 10 đề thử Đại số tuyến tính",
    "subject": "dstt",
    "kind": "giai",
-   "dates": [],
+   "dates": [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03"
+   ],
    "note": "Làm xong đề rồi hãy mở",
    "order": 200,
    "size": 431284,
@@ -685,7 +768,9 @@
    "title": "Đề thử Hoá đại cương số 01",
    "subject": "hoa",
    "kind": "de",
-   "dates": [],
+   "dates": [
+    "2027-01-02"
+   ],
    "note": "75 phút, 40 câu trắc nghiệm",
    "order": 101,
    "size": 57355,
@@ -696,7 +781,9 @@
    "title": "Đề thử Hoá đại cương số 02",
    "subject": "hoa",
    "kind": "de",
-   "dates": [],
+   "dates": [
+    "2027-01-03"
+   ],
    "note": "75 phút, 40 câu trắc nghiệm",
    "order": 102,
    "size": 57513,
@@ -707,7 +794,9 @@
    "title": "Đề thử Hoá đại cương số 03",
    "subject": "hoa",
    "kind": "de",
-   "dates": [],
+   "dates": [
+    "2027-01-04"
+   ],
    "note": "75 phút, 40 câu trắc nghiệm",
    "order": 103,
    "size": 57718,
@@ -795,7 +884,11 @@
    "title": "Lời giải 10 đề thử Hoá đại cương",
    "subject": "hoa",
    "kind": "giai",
-   "dates": [],
+   "dates": [
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04"
+   ],
    "note": "Làm xong đề rồi hãy mở",
    "order": 200,
    "size": 522200,
@@ -806,7 +899,9 @@
    "title": "Đề thử Mạch điện số 01",
    "subject": "mach",
    "kind": "de",
-   "dates": [],
+   "dates": [
+    "2027-01-06"
+   ],
    "note": "90 phút, tự luận",
    "order": 101,
    "size": 48762,
@@ -916,7 +1011,9 @@
    "title": "Lời giải 10 đề thử Mạch điện",
    "subject": "mach",
    "kind": "giai",
-   "dates": [],
+   "dates": [
+    "2027-01-06"
+   ],
    "note": "Làm xong đề rồi hãy mở",
    "order": 200,
    "size": 676318,
